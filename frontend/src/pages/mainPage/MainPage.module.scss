@@ -363,13 +363,7 @@
   > .sectionHeader {
     display: flex;
     align-items: center;
-    gap: 10px;
     margin-top: 10px;
-
-    > .sectionIcon {
-      color: $neon_rgb_kit;
-      filter: drop-shadow(0 0 6px rgba($neon_rgb_kit, 0.7));
-    }
 
     > h3 {
       margin: 0;
@@ -379,112 +373,157 @@
     }
   }
 
-  > .timeline {
+  > .marqueeViewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 6px 0;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+
+    &:hover .marqueeTrack {
+      animation-play-state: paused;
+    }
+  }
+
+  .marqueeTrack {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 16px;
-    border-left: 2px solid rgba($neon_rgb_kit, 0.35);
-    padding-left: 18px;
+    width: max-content;
+  }
 
-    > .timelineCard {
-      background: rgba(10, 10, 14, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 16px 18px;
-      box-shadow: 0 0 12px inset rgba(10, 10, 10, 0.35);
-      transition: 0.25s ease;
+  .marqueeRight {
+    animation: marqueeRight 36s linear infinite;
+  }
 
-      &:hover {
-        border-color: rgba($neon_rgb_kit, 0.45);
-        box-shadow: 0 0 14px rgba($neon_rgb_kit, 0.16);
+  .marqueeLeft {
+    animation: marqueeLeft 32s linear infinite;
+  }
+
+  .timelineCard {
+    width: 400px;
+    flex-shrink: 0;
+    background: rgba(10, 10, 14, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+    box-shadow: 0 0 12px inset rgba(10, 10, 10, 0.35);
+    transition: 0.25s ease;
+
+    @media (max-width: 560px) {
+      width: 280px;
+    }
+
+    &:hover {
+      border-color: rgba($neon_rgb_kit, 0.45);
+      box-shadow: 0 0 14px rgba($neon_rgb_kit, 0.16);
+    }
+
+    > .timelineTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+
+      .roleTitle {
+        margin: 0 0 2px 0;
+        font-size: 16px;
+        color: white;
       }
 
-      > .timelineTop {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 8px;
-
-        .roleTitle {
-          margin: 0 0 2px 0;
-          font-size: 16px;
-          color: white;
-        }
-
-        .companyName {
-          font-size: 13px;
-          color: $neon_rgb_kit;
-        }
-
-        .periodBadge {
-          font-size: 12px;
-          padding: 3px 10px;
-          border-radius: 999px;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          color: #cbd5e1;
-          white-space: nowrap;
-        }
+      .companyName {
+        font-size: 13px;
+        color: $neon_rgb_kit;
       }
 
-      > .expSummary {
-        font-size: 14px;
+      .periodBadge {
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
         color: #cbd5e1;
-        margin-bottom: 8px;
+        white-space: nowrap;
       }
+    }
 
-      > .expHighlights {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 13.5px;
-        color: #9ca3af;
-        line-height: 1.5;
+    > .expSummary {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
 
-        > li {
-          margin-bottom: 4px;
-        }
+    > .expHighlights {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.5;
+
+      > li {
+        margin-bottom: 4px;
       }
     }
   }
 
-  > .achievementsGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
+  .achievementCard {
+    width: 310px;
+    flex-shrink: 0;
+    background: rgba(10, 10, 14, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 15px 17px;
+    box-sizing: border-box;
+    transition: 0.25s ease;
 
-    > .achievementCard {
-      background: rgba(10, 10, 14, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 14px 16px;
-      transition: 0.25s ease;
-
-      &:hover {
-        border-color: rgba($neon_rgb_kit, 0.45);
-        transform: translateY(-2px);
-      }
-
-      > h4 {
-        margin: 0 0 4px 0;
-        font-size: 14.5px;
-        color: white;
-      }
-
-      > .achievementMeta {
-        display: block;
-        font-size: 12px;
-        color: $neon_rgb_kit;
-        margin-bottom: 6px;
-      }
-
-      > p {
-        font-size: 13px;
-        color: #9ca3af;
-        line-height: 1.45;
-      }
+    @media (max-width: 560px) {
+      width: 260px;
     }
+
+    &:hover {
+      border-color: rgba($neon_rgb_kit, 0.45);
+      box-shadow: 0 0 14px rgba($neon_rgb_kit, 0.16);
+    }
+
+    > h4 {
+      margin: 0 0 4px 0;
+      font-size: 14.5px;
+      color: white;
+    }
+
+    > .achievementMeta {
+      display: block;
+      font-size: 12px;
+      color: $neon_rgb_kit;
+      margin-bottom: 6px;
+    }
+
+    > p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.45;
+    }
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
