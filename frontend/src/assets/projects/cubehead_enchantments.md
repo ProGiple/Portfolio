@@ -1,6 +1,6 @@
 ## Overview
 
-**CubeHeadEnchantments** is a commercial custom enchantment engine supporting multi-tier enchantments (`I`–`V`) across armor, tools, and weapons.
+**CubeHeadEnchantments** is a commercial custom enchantment engine supporting multi-tier enchantments (`I`-`V`) across armor, tools, and weapons.
 
 ## Key Features
 

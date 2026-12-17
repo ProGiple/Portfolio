@@ -1,6 +1,6 @@
 ## Overview
 
-**FluxCava** is a high-performance native audio spectrum visualizer written in **C++20**, engineered for stable 60–120 FPS real-time audio analysis on Linux.
+**FluxCava** is a high-performance native audio spectrum visualizer written in **C++20**, engineered for stable 60-120 FPS real-time audio analysis on Linux.
 
 ## Key Features
 

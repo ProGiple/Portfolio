@@ -2,7 +2,7 @@ export const experience = [
     {
         role: "Java Developer / QA Engineer",
         company: "High-Load Gaming Project (Commercial)",
-        period: "Jan 2026 – Nov 2026",
+        period: "Jan 2026 - Nov 2026",
         summary: "High-load multiplayer Minecraft server with a microservices backend architecture on Java 21 (Leaf/Paper).",
         highlights: [
             "Designed and implemented 20+ core modules (CubeHead / Sate): auction house, duels, clans, expandable ender chest, cosmetics, and custom bosses.",
@@ -13,7 +13,7 @@ export const experience = [
     {
         role: "Java / Frontend Developer",
         company: "Freelance (Commercial)",
-        period: "Sep 2024 – Dec 2025",
+        period: "Sep 2024 - Dec 2025",
         summary: "End-to-end custom plugin engineering, server infrastructure, bots, and React web apps for clients.",
         highlights: [
             "Built 90+ custom plugins to order and 3 complete server setups (Bukkit/Spigot/Paper/Purpur, Velocity/BungeeCord) deployed to VDS via SSH/SFTP.",
@@ -24,7 +24,7 @@ export const experience = [
     {
         role: "Java Developer / System Administrator",
         company: "Personal Gaming Project",
-        period: "Dec 2023 – Sep 2024",
+        period: "Dec 2023 - Sep 2024",
         summary: "Founded, deployed, and maintained a multiplayer server from scratch on Linux VDS.",
         highlights: [
             "Kept production stable across 10 wipes and 8 major content updates.",
@@ -37,10 +37,10 @@ export const achievements = [
     {
         title: "Belarusian State Academy of Communications (BSAC)",
         meta: "Minsk · 3rd-year student (in progress)",
-        description: "Software Testing specialization — unit, integration, system, regression, and stress testing."
+        description: "Software Testing specialization - unit, integration, system, regression, and stress testing."
     },
     {
-        title: "ICPC Qualification 2026 — Quarterfinalist",
+        title: "ICPC Qualification 2026 - Quarterfinalist",
         meta: "29th Belarusian Team Programming Championship",
         description: "Competitive programming in Java (fast I/O, graphs/BFS, binary search on answer, two pointers, modular arithmetic)."
     },

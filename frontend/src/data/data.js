@@ -33,13 +33,13 @@ export const myStacks = [
     createStack(Stack.TailwindCSS, 2025, StackLevel.JUNIOR),
     createStack(Stack.Vite, 2023, StackLevel.MIDDLE),
     createStack(Stack.Node, 2025, StackLevel.JUNIOR),
-    createStack(Stack.MySQL, 2025, StackLevel.MIDDLE),
+    createStack(Stack.MySQL, 2025, StackLevel.MIDDLE, true, true),
     createStack(Stack.MariaDB, 2025, StackLevel.JUNIOR),
     createStack(Stack.SQLite, 2025, StackLevel.JUNIOR),
-    createStack(Stack.SQL, 2025, StackLevel.MIDDLE),
+    createStack(Stack.SQL, 2025, StackLevel.MIDDLE, true, true),
     createStack(Stack.Maven, 2024, StackLevel.MIDDLE),
     createStack(Stack.Gradle, 2025, StackLevel.JUNIOR),
-    createStack(Stack.Git, 2024, StackLevel.MIDDLE),
+    createStack(Stack.Git, 2024, StackLevel.MIDDLE, true, true),
     createStack(Stack.Yaml, 2024, StackLevel.SENIOR),
     createStack(Stack.Jira, 2026, StackLevel.MIDDLE),
     createStack(Stack.Trello, 2025, StackLevel.MIDDLE),
@@ -234,7 +234,7 @@ export const projects = {
         "CubeHeadDuels & Practice",
         [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml, Stack.Git ],
         [
-            "Competitive 1v1–5v5 duels and practice arena system with private rooms, commissions, and bossbar match tracking."
+            "Competitive 1v1-5v5 duels and practice arena system with private rooms, commissions, and bossbar match tracking."
         ],
         {},
         { closed: true }
@@ -279,7 +279,7 @@ export const projects = {
         "CubeHeadEnchantments",
         [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
         [
-            "Custom multi-level enchantment engine (I–V) integrated with WorldGuard, custom items, and clan protections."
+            "Custom multi-level enchantment engine (I-V) integrated with WorldGuard, custom items, and clan protections."
         ],
         {},
         { closed: true }

@@ -66,37 +66,37 @@ export default function PersonalCard() {
                         </h2>
 
                         {profile.description.map((line, index) => <h4 key={index}>{line}</h4>)}
-                    </div>
-                </div>
 
-                <div className={styles.metaRow}>
-                    <a
-                        href="https://www.google.com/maps/place/Minsk,+Belarus/@53.9006,27.5590,12z"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.metaChip}
-                        title="View location on map"
-                    >
-                        <MapPin size={14} />
-                        <span>{profile.location}</span>
-                    </a>
-                    <button
-                        type="button"
-                        onClick={handleCopyEmail}
-                        className={styles.metaChip}
-                        title="Copy email address"
-                    >
-                        {copied ? <Check size={14} /> : <Copy size={14} />}
-                        <span>{copied ? "Copied!" : profile.email}</span>
-                    </button>
-                    <a
-                        href={profile.resumeUrl}
-                        download="Vladislav_Snytko_Resume.pdf"
-                        className={styles.metaChip}
-                    >
-                        <Download size={14} />
-                        <span>Download Resume</span>
-                    </a>
+                        <div className={styles.metaRow}>
+                            <a
+                                href="https://www.openstreetmap.org/?mlat=53.9006&mlon=27.5590#map=12/53.9006/27.5590"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.metaChip}
+                                title="View location on OpenStreetMap"
+                            >
+                                <MapPin size={14} />
+                                <span>{profile.location}</span>
+                            </a>
+                            <button
+                                type="button"
+                                onClick={handleCopyEmail}
+                                className={styles.metaChip}
+                                title="Copy email address"
+                            >
+                                {copied ? <Check size={14} /> : <Copy size={14} />}
+                                <span>{copied ? "Copied!" : profile.email}</span>
+                            </button>
+                            <a
+                                href={profile.resumeUrl}
+                                download="Vladislav_Snytko_Resume.pdf"
+                                className={styles.metaChip}
+                            >
+                                <Download size={14} />
+                                <span>Download Resume</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <nav className={styles.socials}>
