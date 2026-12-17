@@ -30,18 +30,14 @@
 }
 
 .digit {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f3f4f6;
+  text-shadow: $neon_shadow1;
 }
 
 .digitZero {
   display: inline-block;
-  background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: $neon_rgb_kit;
+  text-shadow: $neon_shadow1;
 }
 
 .title {

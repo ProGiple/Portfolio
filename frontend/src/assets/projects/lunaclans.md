@@ -1,12 +1,21 @@
-## Overview
+## Overview & Motivation
 
 **LunaClans** is a closed-source clan & guild management system co-authored for high-population survival and anarchy servers.
 
-## Key Features
+## Problem It Solves
 
-- **Packet-Level & Chat Integration**: Integrates with **PacketEvents**, **SateChat**, **TAB**, and **PlaceholderAPI** for clan tags, nametags, and clan chat channels.
-- **Economy & Territory**: Supports **Vault** for clan banks/upgrades and **WorldGuard** / multi-world hooks for territory rules.
+Large survival servers require a clan system that handles clan ranks, banks, territory/PvP rules, and chat/nametag formatting cleanly without breaking compatibility with TAB, WorldGuard, or multi-world plugins.
+
+## Internal Architecture
+
+- **Packet & Chat Integration**: Hooks into **PacketEvents**, **SateChat**, **TAB**, and **PlaceholderAPI** to display live clan tags in chat, tablist, and overhead nametags.
+- **Economy & World Guards**: Integrates **Vault** for clan treasuries/upgrades and **WorldGuard** / `Worlds` / `Multiverse-Core` for region and world rules on top of `LunaSpring`.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot 1.16-1.21+ (Java).
+- **Tech Stack**: `Java`, `Maven`, `MySQL`, `YAML`, `PacketEvents`, `Vault`, `LunaSpring`.
 
 ## Source Code Availability
 
-This plugin is a **closed-source commercial module** with no public repository.
+**Closed source** (commercial module with no public repository).

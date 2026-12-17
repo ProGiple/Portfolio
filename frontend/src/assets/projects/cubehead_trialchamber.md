@@ -1,13 +1,22 @@
-## Overview
+## Overview & Motivation
 
-**CubeHeadTrialChamber** is a commercial wave-based server event built on top of **SateEvents**, bringing dynamic Trial Chamber combat waves and schematic arenas to survival servers.
+**CubeHeadTrialChamber** is a commercial wave-based server event built on top of **SateEvents**, bringing dynamic Trial Chamber combat waves and schematic arenas to multiplayer servers.
 
-## Key Features
+## Problem It Solves
 
-- **Dynamic Online Scaling**: Scales maximum event participants dynamically based on a percentage of current server online (`onlinePrestigePercents`).
-- **Wave & Arena Management**: Configurable wave timeouts, automatic arena block regeneration (`blockRegenPeriod`), schematic loading, and key-based reward chests.
-- **Visual Tracking**: Integrates with **DecentHolograms**, **NBTAPI**, and **WorldGuard**.
+Vanilla Trial Chambers are one-time structures that get looted immediately after a server wipe. CubeHeadTrialChamber turns them into a repeatable, online-scaled server event with automatic arena restoration.
+
+## Internal Architecture
+
+- **Event Engine**: Built directly on **SateEvents** and `LunaSpring` for phase scheduling, wave timeouts (`waveTimeout`), and dynamic participant caps (`onlinePrestigePercents`).
+- **Arena Regeneration**: Loads `.schem` arenas and automatically restores broken blocks after `blockRegenPeriod` seconds.
+- **Key & Reward Mechanics**: Uses **NBTAPI**, **DecentHolograms**, and **WorldGuard** for key-based reward chests and live event holograms.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Leaf 1.21 (Java 21).
+- **Tech Stack**: `Java 21`, `Maven`, `YAML`, `SateEvents`, `DecentHolograms`, `WorldGuard`, `LunaSpring`.
 
 ## Source Code Availability
 
-This plugin is a **closed-source commercial module** written for a private high-load gaming project.
+**Closed source** (commercial module written for a private high-load gaming project).

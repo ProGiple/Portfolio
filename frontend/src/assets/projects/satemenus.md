@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateMenus** is a custom GUI menu plugin for Minecraft servers with an in-game visual editor, allowing admins to create and update interactive inventory menus without editing raw files by hand.
+**SateMenus** is a custom GUI menu plugin for Minecraft servers featuring an in-game visual editor, enabling admins to create and update interactive inventory menus without editing raw config files manually.
 
-## Key Features
+## Problem It Solves
 
-- **In-Game Menu Editor**: Configure slots, items, actions, and permissions directly in-game.
-- **YAML Persistence**: Clean configuration export and reload support.
-- **Custom Action System**: Supports commands, sounds, messages, and navigation between menus.
+Editing 500-line YAML menu configs by hand and reloading the server for every slot tweak slows down server configuration. SateMenus puts visual menu editing directly inside the game client.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **In-Game Visual Editor**: Configure inventory titles, sizes, item slots, click actions, and permission requirements live in-game.
+- **YAML Persistence & Action Engine**: Exports clean configs and supports hot reloads with command, sound, message, and sub-menu navigation actions.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

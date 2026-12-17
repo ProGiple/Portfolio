@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**ArchCalculator CLI** is a fast, cross-platform console calculator written in C# and compiled into a single-file **NativeAOT** Linux binary with zero runtime dependencies.
+**ArchCalculator CLI** is a fast, cross-platform console calculator written in **C#** and compiled into a standalone single-file **NativeAOT** Linux binary.
 
-## Key Features
+## Problem It Solves
 
-- **Extended Math Functions**: Trigonometric, logarithmic, power, and root expressions parsed cleanly in the terminal.
-- **Number Base Conversion**: Instant conversion between binary, octal, decimal, and hexadecimal.
-- **Single-File Binary**: Compiled with .NET NativeAOT for instant startup in any Linux shell.
+Opening a heavy GUI calculator or launching Python just to evaluate trig expressions or convert between hex/binary/decimal slows down terminal workflows. ArchCalculator starts instantaneously with zero .NET runtime installation required on the target machine.
 
-## Tech Stack
+## Internal Architecture
 
-- `C#` & `.NET (NativeAOT)`
-- `Linux` CLI
+- **Expression & Command Engine**: Parses extended mathematical expressions (trigonometric, logarithmic, powers, roots) and base-conversion commands cleanly in the shell.
+- **NativeAOT Compilation**: Compiled ahead-of-time to native machine code, eliminating JIT warm-up latency and external framework dependencies.
+
+## Target Platforms & Stack
+
+- **Platforms**: Linux (single-file NativeAOT binary), Windows / macOS (.NET).
+- **Tech Stack**: `C#`, `.NET (NativeAOT)`, `Linux CLI`.

@@ -1,13 +1,17 @@
-## Overview
+## Overview & Motivation
 
 **SateSpawnerAPI** is a lightweight open-source developer API for Paper/Spigot servers that simplifies tracking, modifying, and customizing mob spawner behavior.
 
-## Key Features
+## Problem It Solves
 
-- **JitPack-Ready Library**: Clean Maven dependency (`jitpack.yml`) for reuse across spawner and economy plugins.
-- **Custom Spawner Hooks**: Unified API for spawn rates, mob types, and spawner metadata persistence.
+Bukkit's native `CreatureSpawner` API requires boilerplate for tracking custom spawner metadata, custom spawn rates, and persistence across chunks. SateSpawnerAPI wraps this into a clean developer interface.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **JitPack-Ready Maven Library**: Distributed via `jitpack.yml` so economy and spawner plugins can share a unified spawner abstraction.
+- **Metadata & Spawn Hooks**: Provides clean listeners and helpers for spawner placement, breaking, mob type overrides, and rate tuning.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot 1.16+ (Java 16+).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

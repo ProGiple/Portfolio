@@ -1,15 +1,18 @@
-## Overview
+## Overview & Motivation
 
-**ProGiple's Portfolio** is my personal developer SPA showcasing my tech stack, commercial & project experience, achievements, projects, and GitHub activity.
+**ProGiple's Portfolio** is my personal developer SPA built to present my engineering background, commercial experience, tech stack, and 47 open-source and closed commercial projects in one interactive place.
 
-## Key Features
+## Problem It Solves
 
-- **Interactive Main Page**: Draggable avatar with multi-logo cycling, custom TypeWriter effect, and interactive stack cards with level/year reveal.
-- **Markdown Project Docs**: Each project has its own route (`/projects/:projectId`) with sanitized markdown rendering and stack filtering.
-- **GitHub Analytics**: Integrated GitHub contribution calendar, stats, and language breakdowns.
+Static PDF resumes cannot show live GitHub activity, interactive stack levels, or deep architectural breakdowns of dozens of projects. This SPA acts as an interactive engineering hub with real-time GitHub API metrics and dedicated project documentation pages.
 
-## Tech Stack
+## Internal Architecture
 
-- `React` & `Vite`
-- `SCSS` Modules & `Framer Motion`
-- `React Router` & `Marked` + `DOMPurify`
+- **SPA Routing & Transitions**: Powered by `react-router-dom` v7 with `AnimatePresence` route transitions and a session-scoped Linux TTY + 3D hexagon intro.
+- **Safe Markdown Pipeline**: Project pages are dynamically bundled via Vite's `import.meta.glob`, parsed with `marked`, and sanitized through `DOMPurify` before rendering.
+- **Live GitHub Analytics**: Queries GitHub's public REST API directly with `sessionStorage` TTL caching to compute language distribution, stars, forks, and recent commits.
+
+## Target Platforms & Stack
+
+- **Platforms**: Web (responsive desktop & mobile browsers).
+- **Tech Stack**: `React 19`, `Vite`, `SCSS Modules`, `Framer Motion`, `React Router`, `DOMPurify`.

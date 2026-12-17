@@ -1,13 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateEnderChest2** is the second-generation open-source expandable Ender Chest plugin, rewritten for cleaner architecture, database persistence, and flexible slot permissions.
+**SateEnderChest2** is the second-generation open-source expandable Ender Chest plugin, rewritten for cleaner architecture, asynchronous database persistence, and permission-based storage tiers.
 
-## Key Features
+## Problem It Solves
 
-- **Expandable Storage**: Players unlock additional Ender Chest rows/pages via permissions or economy hooks.
-- **Async Database Sync**: Saves and loads player inventories reliably without blocking the main server thread.
+The original single-page Ender Chest restricts late-game progression, while synchronous file/DB saves cause lag spikes when players open or close their vault.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `MySQL` / `YAML` & `Maven`
+- **Permission-Based Pages**: Dynamically resolves unlocked Ender Chest rows/slots per player permission node.
+- **Async Persistence**: Loads and saves serialized inventory contents asynchronously to MySQL/YAML without blocking the main server thread.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot 1.16+ (Java 16+).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `MySQL`, `YAML`, `Maven`.

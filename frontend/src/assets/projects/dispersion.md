@@ -1,15 +1,18 @@
-## Overview
+## Overview & Motivation
 
-**Dispersion** is a mid-level Java library providing annotation-driven database management, lightweight scripting utilities, and custom file parsing.
+**Dispersion** is a lightweight **Java 21** framework that provides annotation-driven database management, custom configuration file parsing, and lightweight scripting utilities.
 
-## Key Features
+## Problem It Solves
 
-- **Annotation-Driven ORM**: Map entities and repositories using clean Java annotations and Reflection API.
-- **Custom File Handling**: Simplified creation, reading, and validation of structured config files.
-- **Scripting Support**: Extensible hooks for running custom server logic cleanly.
+Setting up full Hibernate/Spring Data stacks for small-to-medium Java services or game server backends is often overkill. Dispersion gives developers a fast, zero-bloat ORM-style layer using annotations and Reflection API.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Reflection API`
-- `MySQL` / `SQL`
-- `Maven`
+- **Annotation-Driven Repositories**: Maps Java classes and fields to SQL tables/queries cleanly via Reflection API.
+- **Custom File & Script Engine**: Handles structured custom config files and extensible script execution hooks.
+- **Clean Packaging**: Built with Maven (`maven-jar-plugin`, excluding internal test packages from release artifacts).
+
+## Target Platforms & Stack
+
+- **Platforms**: JVM / Java 21 backend & server plugins.
+- **Tech Stack**: `Java 21`, `Reflection API`, `MySQL`, `SQL`, `Maven`.

@@ -1,12 +1,21 @@
-## Overview
+## Overview & Motivation
 
-**TGtoDsTransfer** is a **Java 21** bridge service built to synchronize and forward messages and updates between Telegram and Discord channels automatically.
+**TGtoDsTransfer** is a **Java 21** integration service that automatically forwards and synchronizes messages and announcements between Telegram channels/chats and Discord servers.
 
-## Key Features
+## Problem It Solves
 
-- **Cross-Platform Bridging**: Connects Telegram bot updates with Discord channels in real time.
-- **Fat-JAR Packaging**: Built with Maven Shade/JAR configuration for straightforward deployment on Linux VDS servers.
+Communities and staff teams often split across Telegram and Discord, forcing admins to duplicate updates manually. TGtoDsTransfer bridges both platforms in real time with zero manual effort.
+
+## Internal Architecture
+
+- **Event-Driven Bridge**: Listens to incoming Telegram bot updates, normalizes message formatting/attachments, and dispatches them to target Discord channels.
+- **Standalone Fat-JAR Deployment**: Packaged via `maven-jar-plugin` with explicit `Main-Class` manifest for headless execution on Linux VDS servers.
+
+## Target Platforms & Stack
+
+- **Platforms**: Linux VDS (Java 21).
+- **Tech Stack**: `Java 21`, `Maven`, `Telegram Bot API`, `Discord API`.
 
 ## Source Code Availability
 
-This project is **closed source** (private commercial/automation utility).
+**Closed source** (private automation utility).

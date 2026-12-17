@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateChat** is a multifunctional chat management plugin built for complete control over formatting, channels, moderation, and mentions.
+**SateChat** is a multifunctional chat management plugin built for complete control over formatting, chat channels, moderation, and mentions.
 
-## Key Features
+## Problem It Solves
 
-- **Custom Channels & Formatting**: Local, global, and staff chat channels with placeholder support.
-- **Moderation & Anti-Spam**: Configurable filters, cooldowns, and mute/slowmode controls.
-- **YAML Configuration**: Hot-reloadable rules and message templates.
+Default Minecraft chat lacks local/global separation, anti-spam controls, and clan/placeholder formatting. SateChat consolidates chat routing and moderation into one lightweight plugin.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **Channel & Formatting Pipeline**: Routes messages across local, global, and staff channels with PlaceholderAPI and clan tag support.
+- **Moderation Guards**: Built-in configurable cooldowns, word filters, and slowmode/mute enforcement via hot-reloadable YAML.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

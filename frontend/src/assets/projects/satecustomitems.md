@@ -1,13 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateCustomItems** is an open-source custom items plugin for Paper/Spigot servers, enabling server owners to define unique items with custom abilities and attributes via YAML.
+**SateCustomItems** is an open-source custom items plugin for Paper/Spigot servers, letting server owners define unique items with custom attributes, lore, and abilities through YAML.
 
-## Key Features
+## Problem It Solves
 
-- **YAML-Driven Definitions**: Configure materials, display names, lore, enchantments, and cooldowns without recompiling.
-- **Modular Ability Hooks**: Extensible Java handlers for right-click, combat, and passive item effects.
+Hardcoding custom items for every server event slows down game design iteration. SateCustomItems decouples item definitions and ability parameters into clean configuration files.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **YAML Item Registry**: Parses materials, display names, lore, enchantments, and cooldowns into reusable item templates.
+- **Ability Dispatcher**: Maps right-click, combat, and passive triggers to modular Java handlers.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

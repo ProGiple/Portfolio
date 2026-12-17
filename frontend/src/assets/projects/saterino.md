@@ -1,15 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateRINO** is a server-wide item buyer plugin that lets players sell resources for server currency with dynamic pricing and cooldowns.
+**SateRINO** is a dynamic server-wide item buyer plugin that lets players sell farmed resources for server currency with configurable quotas and cooldowns.
 
-## Key Features
+## Problem It Solves
 
-- **Dynamic Sell Economy**: Configurable item pools, sell limits, and price scaling.
-- **Database-Backed State**: Persists player sell quotas and economy logs in MySQL.
-- **Clean GUI**: Fast sell-all and bulk-sell inventory interface.
+Unlimited `/sell` commands cause hyperinflation in survival economies. SateRINO balances the economy by enforcing sell quotas, dynamic price pools, and database-persisted limits.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `MySQL` / `SQL`
-- `YAML` & `Maven`
+- **Quota & Economy Engine**: Tracks per-player and global sell limits in **MySQL** with periodic resets.
+- **Bulk-Sell GUI**: Fast inventory interface supporting single-stack and sell-all transactions cleanly.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `MySQL`, `SQL`, `YAML`, `Maven`.

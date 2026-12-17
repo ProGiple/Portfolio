@@ -1,13 +1,22 @@
-## Overview
+## Overview & Motivation
 
-**CubeHeadEnderChest** is a commercial expandable storage module replacing the vanilla Ender Chest with multi-page, purchasable personal storage.
+**CubeHeadEnderChest** is a commercial expandable personal storage module replacing the vanilla Ender Chest with multi-page, purchasable vault slots.
 
-## Key Features
+## Problem It Solves
 
-- **Dynamic Slot Progression**: Exponential or multiplier-based slot pricing using **Vault** and **PlayerPoints** with configurable rounding.
-- **Strict Item Filtering**: Material and NBT blacklists plus optional shulker-box restriction to prevent storage exploits.
-- **Cross-Plugin Compatibility**: Loads before CMI/Essentials and exports placeholders via `CubeHeadPlaceholders`.
+Vanilla Ender Chests are limited to 27 slots, while naive multi-page chest plugins allow shulker-nesting exploits or crash/desync when combined with CMI/Essentials. CubeHeadEnderChest enforces strict item/NBT blacklists and deterministic slot pricing.
+
+## Internal Architecture
+
+- **Dynamic Slot Pricing**: Calculates unlock costs using configurable exponential multipliers (`start_cost`, `cost_multiplier`, `enable_rounding`) across both **Vault** and **PlayerPoints**.
+- **Exploit Prevention**: Enforces material blacklists (`BEDROCK`, `BARRIER`), NBT filters, and `disableShulkers` rules before items enter storage.
+- **Load-Order & Placeholder Hooks**: Explicitly configured `loadbefore` CMI/EssentialsX and exports slot metrics via `CubeHeadPlaceholders`.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Leaf 1.21 (Java 21).
+- **Tech Stack**: `Java 21`, `Maven`, `MySQL`, `YAML`, `Vault`, `PlayerPoints`, `LunaSpring`.
 
 ## Source Code Availability
 
-This plugin is a **closed-source commercial module** written for a private high-load gaming project.
+**Closed source** (commercial module written for a private high-load gaming project).

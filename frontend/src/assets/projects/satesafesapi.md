@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateSafesAPI** is a compact library for creating and managing locked safes anywhere in the Minecraft world with persistent ownership and access control.
+**SateSafesAPI** is a compact developer library for creating and managing locked safes anywhere in a Minecraft world with persistent ownership and access control.
 
-## Key Features
+## Problem It Solves
 
-- **World-Anchored Safes**: Lockable storage containers bound to block coordinates.
-- **Access & Permission API**: Clean developer hooks for checking ownership and sharing access.
-- **Lightweight Storage**: Minimal overhead for high-population survival servers.
+Survival servers and custom plugins frequently need lockable, persistent storage blocks outside standard WorldGuard regions without pulling in bulky protection suites.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **World-Anchored Registry**: Binds lockable container state and owner/member permissions directly to block coordinates.
+- **Lightweight Event Hooks**: Exposes clean Java APIs for access checks, safe creation, and break protection with minimal overhead.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

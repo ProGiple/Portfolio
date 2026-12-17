@@ -1,15 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateJewels** is a lightweight plugin library for adding secondary/premium currencies to a Minecraft server with full database persistence.
+**SateJewels** is a lightweight plugin library for adding secondary/premium currencies to a Minecraft server with full asynchronous database persistence.
 
-## Key Features
+## Problem It Solves
 
-- **Multi-Currency API**: Clean developer interface for deposits, withdrawals, and balance checks.
-- **Async Database Sync**: Prevents main-thread lag during high-frequency balance updates.
-- **Placeholder & Store Ready**: Integrates easily with shops, GUIs, and donation systems.
+Most servers rely on Vault for primary money, but need a separate, non-inflationary premium currency for cosmetics, cases, or battle passes without blocking the main thread on DB writes.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `MySQL` / `SQL`
-- `YAML` & `Maven`
+- **Async Currency Service**: Exposes clean deposit, withdraw, and balance APIs backed by asynchronous **MySQL** queries.
+- **Ecosystem Ready**: Integrates seamlessly with shops, GUIs, and auto-donation stores.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `MySQL`, `SQL`, `YAML`, `Maven`.

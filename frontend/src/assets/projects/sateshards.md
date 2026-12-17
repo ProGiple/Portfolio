@@ -1,15 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateShards** adds custom upgrade shards for armor and weapons, applied through the smithing table to enhance gear stats and progression.
+**SateShards** adds custom armor and weapon upgrade shards to survival servers, applied naturally through the vanilla smithing table.
 
-## Key Features
+## Problem It Solves
 
-- **Smithing Table Integration**: Seamless vanilla-like upgrade workflow with custom item modifiers.
-- **Configurable Shard Tiers**: Define custom attributes, success rates, and visual lore in YAML.
-- **Database Tracking**: Stores upgrade metadata and player stats reliably in MySQL.
+Standard anvil-based upgrades hit level caps quickly. SateShards introduces a clean, configurable progression path for enhancing gear attributes via smithing templates and shards.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `MySQL` / `SQL`
-- `YAML` & `Maven`
+- **Smithing Table Pipeline**: Intercepts smithing table prepare/craft events to validate shard compatibility, apply attribute modifiers, and update item lore.
+- **YAML & MySQL Tracking**: Configurable shard tiers, success rates, and database-backed upgrade metadata.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `MySQL`, `SQL`, `YAML`, `Maven`.

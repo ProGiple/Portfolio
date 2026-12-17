@@ -1,13 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateRocket** is a space-themed interplanetary travel plugin written in Java for survival servers, enabling players to build/launch rockets and travel between custom planets.
+**SateRocket** is a space-themed interplanetary travel plugin written in Java, allowing players to craft/fuel rockets and launch between custom planetary worlds.
 
-## Key Features
+## Problem It Solves
 
-- **Interplanetary Travel**: Connects seamlessly with **SatePlanet** worlds and coordinate mappings.
-- **Fuel & Launch Mechanics**: Configurable rocket tiers, fuel consumption, and launch countdown sequences.
+Standard `/warp` or `/tp` commands break immersion on space-themed survival servers. SateRocket turns world switching into an interactive progression loop tied to rocket tiers, fuel, and launch sequences.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **Launch & Travel State Machine**: Manages rocket assembly, fuel validation, launch countdowns, and safe destination teleportation.
+- **Planetary Ecosystem Hook**: Integrates directly with **SatePlanet** so arriving on a new planet applies its gravity and radiation rules automatically.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot 1.16+ (Java 16+).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

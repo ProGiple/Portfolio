@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
 **SatePlanet** is a space-themed gameplay plugin that lets server owners define custom planets with unique **gravity** and **radiation** mechanics.
 
-## Key Features
+## Problem It Solves
 
-- **Custom Planetary Zones**: Define worlds or regions with distinct environmental rules.
-- **Gravity & Radiation Systems**: Adjust player physics, oxygen/radiation exposure, and protective gear checks.
-- **Event Hooks**: Integrates with interplanetary travel and space-themed server progression.
+Multi-world survival servers often feel identical across dimensions. SatePlanet transforms separate worlds into distinct planetary environments requiring protective gear and adapted movement.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **Environmental Rules Engine**: Applies per-world gravity modifiers and periodic radiation exposure checks against player equipment.
+- **Space Ecosystem Core**: Designed to pair with **SateRocket** and **SateSpaceCargo** for full interplanetary progression.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

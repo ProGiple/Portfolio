@@ -1,15 +1,17 @@
-## Overview
+## Overview & Motivation
 
-**SateWaips** is a server administration utility library built to automate and speed up seasonal server wipes.
+**SateWaips** is a server administration utility library built to automate and speed up seasonal server wipes safely.
 
-## Key Features
+## Problem It Solves
 
-- **Automated Wipe Tasks**: Safely resets player data, worlds, and database tables on schedule or command.
-- **Database Cleanup**: Unified SQL routines to purge or archive wipe-scoped records.
-- **Safe Rollouts**: Designed for zero-mistake transitions across 10+ production wipes.
+Performing manual server wipes across world folders, player data, and multiple MySQL tables risks leaving stale economy or inventory records behind. SateWaips automates the entire wipe checklist.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `MySQL` / `SQL`
-- `YAML` & `Maven`
+- **Automated Wipe Tasks**: Orchestrates world/player-data resets alongside unified SQL purge/archive routines for wipe-scoped tables.
+- **Production-Tested**: Used reliably across 10+ seasonal wipes on live multiplayer servers.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `MySQL`, `SQL`, `YAML`, `Maven`.

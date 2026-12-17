@@ -1,13 +1,21 @@
-## Overview
+## Overview & Motivation
 
-**CubeHeadDuoTeams** is a commercial party/team plugin allowing small groups of players to form teams with shared storage, friendly-fire controls, and MySQL persistence.
+**CubeHeadDuoTeams** is a commercial party/team plugin allowing small groups of players (up to configurable `playerLimit`) to form teams with shared storage, friendly-fire controls, and MySQL persistence.
 
-## Key Features
+## Problem It Solves
 
-- **Team Management**: Configurable player limits, invite cooldowns, and per-team PvP toggle.
-- **Shared Team Container**: Purchasable team storage unlocked via **Vault** or experience points.
-- **Database Persistence**: Stores team memberships and shared container state in **MySQL**.
+Full clan plugins are often too heavy for duo/trio survival modes. CubeHeadDuoTeams provides a lightweight team experience with invite cooldowns, per-team PvP toggles, and an unlockable shared container.
+
+## Internal Architecture
+
+- **Team State & Friendly-Fire**: Tracks team rosters, `inviteCooldown`, and `pvpDefault` / `announceDefault` rules in memory backed by **MySQL**.
+- **Shared Container Economy**: Lets teams unlock shared storage using **Vault** currency or player experience points (`expPoints`).
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Leaf 1.21 (Java 21).
+- **Tech Stack**: `Java 21`, `Maven`, `MySQL`, `SQL`, `Vault`, `LunaSpring`.
 
 ## Source Code Availability
 
-This plugin is a **closed-source commercial module** written for a private high-load gaming project.
+**Closed source** (commercial module written for a private high-load gaming project).

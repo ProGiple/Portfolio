@@ -1,14 +1,17 @@
-## Overview
+## Overview & Motivation
 
 **SateSchematics** is a lightweight library for loading, storing, and pasting custom structures on Minecraft servers using a flexible **YAML-based schematic format**.
 
-## Key Features
+## Problem It Solves
 
-- **Human-Readable Format**: Stores block data and relative coordinates cleanly in YAML.
-- **Async-Friendly Pasting**: Designed to place structures without stalling the main server tick.
-- **Simple Developer API**: Easy integration into event and minigame plugins.
+Binary `.schem`/`.schematic` formats are opaque and often tied to heavy WorldEdit dependencies. SateSchematics provides a human-readable, dependency-free format ideal for event arenas and modular structures.
 
-## Tech Stack
+## Internal Architecture
 
-- `Java` & `Paper / Spigot API`
-- `YAML` & `Maven`
+- **Relative Coordinate Serializer**: Encodes block materials and relative offsets into clean YAML structures.
+- **Chunk-Safe Pasting**: Designed to place structures cleanly without stalling the main server tick during live events.
+
+## Target Platforms & Stack
+
+- **Platforms**: Paper / Spigot (Java).
+- **Tech Stack**: `Java`, `Paper / Spigot API`, `YAML`, `Maven`.

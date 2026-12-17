@@ -41,7 +41,7 @@ export const achievements = [
     },
     {
         title: "ICPC Qualification 2026 - Quarterfinalist",
-        meta: "29th Belarusian Team Programming Championship",
+        meta: "Belarusian ICPC 2026",
         description: "Competitive programming in Java (fast I/O, graphs/BFS, binary search on answer, two pointers, modular arithmetic)."
     },
     {
