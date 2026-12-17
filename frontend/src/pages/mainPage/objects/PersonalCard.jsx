@@ -4,8 +4,10 @@ import TypeWriter from "@utils/TypeWriter.jsx";
 import SocialLink from "@pages/mainPage/objects/SocialLink.jsx";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Check, Copy, Download, MapPin } from "lucide-react";
 
 export default () => {
+    const [copied, setCopied] = useState(false);
     const [profileLogoIndex, setProfileLogoIndex] = useState(() => {
         try {
             const savedData = sessionStorage.getItem("profile_logo_index");
@@ -29,9 +31,24 @@ export default () => {
         setProfileLogoIndex(newIndex % profile.logos.length);
     }
 
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+        } catch {
+            window.location.href = `mailto:${profile.email}`;
+        }
+    }
+
     return (
         <>
             <div className={styles.personalCard}>
+                <div className={styles.statusBadge}>
+                    <span className={styles.statusDot} />
+                    <span>{profile.availability}</span>
+                </div>
+
                 <div className={styles.nameCard}>
                     <motion.div className={styles.nameCardItem} drag dragConstraints={{ left: -35, right: 35, top: -35, bottom: 35 }} >
                         <img
@@ -54,8 +71,36 @@ export default () => {
                         </h2>
 
                         {profile.description.map((line, index) => <h4 key={index}>{line}</h4>)}
+
+                        <div className={styles.metaRow}>
+                            <span className={styles.metaChip}>
+                                <MapPin size={14} />
+                                {profile.location}
+                            </span>
+                            <button
+                                type="button"
+                                onClick={handleCopyEmail}
+                                className={`${styles.metaChip} ${styles.metaButton}`}
+                                title="Copy email address"
+                            >
+                                {copied ? <Check size={14} /> : <Copy size={14} />}
+                                {copied ? "Copied!" : profile.email}
+                            </button>
+                        </div>
                     </div>
                 </div>
+
+                <div className={styles.actionsRow}>
+                    <a
+                        href={profile.resumeUrl}
+                        download="Vladislav_Snytko_Resume.pdf"
+                        className={styles.resumeButton}
+                    >
+                        <Download size={16} />
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+
                 <nav className={styles.socials}>
                     {profile.links.map((link, index) => (
                         <SocialLink link={link} key={index} styleClass={styles.socialItem} />

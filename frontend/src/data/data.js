@@ -1,4 +1,4 @@
-import {Stack, StackLevel, SocialType} from "@data/static.jsx";
+import { Stack, StackLevel, SocialType } from "@data/static.jsx";
 
 const createStack = (name, startYear, level, inActiveLearning = false, isMain = false) => ({
     stack: name,
@@ -9,29 +9,42 @@ const createStack = (name, startYear, level, inActiveLearning = false, isMain = 
 })
 
 export const myStacks = [
-    createStack(Stack.HTML, 2018, StackLevel.MIDDLE, true),
-    createStack(Stack.CSS, 2020, StackLevel.MIDDLE, true),
-    createStack(Stack.JavaScript, 2023, StackLevel.JUNIOR, true),
     createStack(Stack.Java, 2024, StackLevel.MIDDLE, true, true),
-    createStack(Stack.CSharp, 2025, StackLevel.JUNIOR, true),
+    createStack(Stack.React, 2023, StackLevel.MIDDLE, true, true),
+    createStack(Stack.Spring, 2025, StackLevel.MIDDLE, true),
+    createStack(Stack.Hibernate, 2025, StackLevel.MIDDLE, true),
+    createStack(Stack.JUnit, 2025, StackLevel.MIDDLE, true),
     createStack(Stack.CPlusPlus, 2025, StackLevel.MIDDLE, true),
-    createStack(Stack.Python, 2022, StackLevel.JUNIOR),
-    createStack(Stack.Yaml, 2024, StackLevel.SENIOR),
-    createStack(Stack.Vite, 2023, StackLevel.MIDDLE, true),
-    createStack(Stack.Unity, 2022, StackLevel.JUNIOR),
-    createStack(Stack.Ubuntu, 2025, StackLevel.JUNIOR),
-    createStack(Stack.Trello, 2025, StackLevel.MIDDLE, true),
-    createStack(Stack.SQLite, 2025, StackLevel.NEWBIE),
-    createStack(Stack.Spring, 2025, StackLevel.JUNIOR),
-    createStack(Stack.Maven, 2024, StackLevel.MIDDLE),
-    createStack(Stack.React, 2023, StackLevel.MIDDLE, true),
-    createStack(Stack.Gradle, 2025, StackLevel.NEWBIE),
-    createStack(Stack.Kotlin, 2026, StackLevel.NEWBIE),
-    createStack(Stack.MySQL, 2025, StackLevel.JUNIOR),
-    createStack(Stack.SQL, 2025, StackLevel.JUNIOR),
+    createStack(Stack.Qt, 2025, StackLevel.MIDDLE, true),
+    createStack(Stack.PostgreSQL, 2025, StackLevel.MIDDLE, true),
+    createStack(Stack.Redis, 2026, StackLevel.MIDDLE, true),
+    createStack(Stack.TypeScript, 2024, StackLevel.JUNIOR, true),
+    createStack(Stack.JavaScript, 2023, StackLevel.MIDDLE, true),
+    createStack(Stack.Kotlin, 2026, StackLevel.JUNIOR, true),
+    createStack(Stack.CSharp, 2025, StackLevel.JUNIOR, true),
+    createStack(Stack.DotNet, 2026, StackLevel.JUNIOR, true),
+    createStack(Stack.Docker, 2025, StackLevel.JUNIOR, true),
+    createStack(Stack.Kubernetes, 2026, StackLevel.NEWBIE, true),
+    createStack(Stack.Linux, 2024, StackLevel.MIDDLE, true),
+    createStack(Stack.Bash, 2024, StackLevel.JUNIOR),
+    createStack(Stack.HTML, 2018, StackLevel.MIDDLE),
+    createStack(Stack.CSS, 2020, StackLevel.MIDDLE),
+    createStack(Stack.SCSS, 2024, StackLevel.MIDDLE),
+    createStack(Stack.TailwindCSS, 2025, StackLevel.JUNIOR),
+    createStack(Stack.Vite, 2023, StackLevel.MIDDLE),
+    createStack(Stack.Node, 2025, StackLevel.JUNIOR),
+    createStack(Stack.MySQL, 2025, StackLevel.MIDDLE),
     createStack(Stack.MariaDB, 2025, StackLevel.JUNIOR),
+    createStack(Stack.SQLite, 2025, StackLevel.JUNIOR),
+    createStack(Stack.SQL, 2025, StackLevel.MIDDLE),
+    createStack(Stack.Maven, 2024, StackLevel.MIDDLE),
+    createStack(Stack.Gradle, 2025, StackLevel.JUNIOR),
     createStack(Stack.Git, 2024, StackLevel.MIDDLE),
-    createStack(Stack.Node, 2025, StackLevel.NEWBIE)
+    createStack(Stack.Yaml, 2024, StackLevel.SENIOR),
+    createStack(Stack.Jira, 2026, StackLevel.MIDDLE),
+    createStack(Stack.Trello, 2025, StackLevel.MIDDLE),
+    createStack(Stack.Unity, 2022, StackLevel.JUNIOR),
+    createStack(Stack.Python, 2022, StackLevel.JUNIOR),
 ]
 
 function calculateAge(birthDate) {
@@ -60,17 +73,82 @@ export const profile = {
         "ProGiple"
     ],
     age: age,
+    location: "Minsk, Belarus",
+    availability: "Open to on-site, hybrid & remote",
+    email: "ghosthostgtop@gmail.com",
+    resumeUrl: "/resume-en.pdf",
     description: [
-        `${age} years old. Java developer`
+        `${age} years old · Backend / Fullstack Developer (Java / React)`
     ],
     links: [
         { type: SocialType.GitHub, url: 'https://github.com/ProGiple' },
-        { type: SocialType.Youtube, url: 'https://youtube.com/@progiple' },
-        { type: SocialType.Twitch, url: 'https://twitch.com/prog1ple' },
+        { type: SocialType.LinkedIn, url: 'https://www.linkedin.com/in/vladislav-snytko-4b3321428' },
         { type: SocialType.Telegram, url: 'https://t.me/progiple' },
         { type: SocialType.Discord, url: 'https://discord.gg/sEpqydtxBC' },
+        { type: SocialType.Modrinth, url: 'https://modrinth.com/user/progiple' },
+        { type: SocialType.Youtube, url: 'https://youtube.com/@progiple' },
+        { type: SocialType.Twitch, url: 'https://www.twitch.tv/prog1ple' },
+        { type: SocialType.Email, url: 'mailto:ghosthostgtop@gmail.com' },
     ]
 }
+
+export const experience = [
+    {
+        role: "Java Developer / QA Engineer",
+        company: "High-Load Gaming Project (Commercial)",
+        period: "Jan 2026 – Nov 2026",
+        summary: "High-load multiplayer Minecraft server with a microservices backend architecture on Java 21 (Leaf/Paper).",
+        highlights: [
+            "Designed and implemented 20+ core modules (CubeHead / Sate): auction house, duels, clans, expandable ender chest, cosmetics, and custom bosses.",
+            "Built an internal ecosystem library (Reflection API & annotations), a Hibernate/JPA ORM wrapper, and an extensible scheduled events framework.",
+            "Configured PostgreSQL/MySQL + Redis (Redisson) + Caffeine distributed caching and ran JUnit 5 & load tests with spark profiler to fix race conditions and memory leaks."
+        ]
+    },
+    {
+        role: "Java / Frontend Developer",
+        company: "Freelance (Commercial)",
+        period: "Sep 2024 – Dec 2025",
+        summary: "End-to-end custom plugin engineering, server infrastructure, bots, and React web apps for clients.",
+        highlights: [
+            "Built 90+ custom plugins to order and 3 complete server setups (Bukkit/Spigot/Paper/Purpur, Velocity/BungeeCord) deployed to VDS via SSH/SFTP.",
+            "Created Telegram and Discord bots for community and service automation.",
+            "Developed React websites and web apps, including an online store with automated donations and a personal portfolio."
+        ]
+    },
+    {
+        role: "Java Developer / System Administrator",
+        company: "Personal Gaming Project",
+        period: "Dec 2023 – Sep 2024",
+        summary: "Founded, deployed, and maintained a multiplayer server from scratch on Linux VDS.",
+        highlights: [
+            "Kept production stable across 10 wipes and 8 major content updates.",
+            "Wrote ~25 space-themed plugins (storage systems, interplanetary travel, radiation mechanics) and built a web store."
+        ]
+    }
+]
+
+export const achievements = [
+    {
+        title: "Belarusian State Academy of Communications (BSAC)",
+        meta: "Minsk · 3rd-year student (in progress)",
+        description: "Software Testing specialization — unit, integration, system, regression, and stress testing."
+    },
+    {
+        title: "ICPC Qualification 2026 — Quarterfinalist",
+        meta: "29th Belarusian Team Programming Championship",
+        description: "Competitive programming in Java (fast I/O, graphs/BFS, binary search on answer, two pointers, modular arithmetic)."
+    },
+    {
+        title: "\"Top Student of the Year\" Award (2026)",
+        meta: "Laureate",
+        description: "Recognized for strong academic performance and engineering results."
+    },
+    {
+        title: "District Olympiad in CS & Programming (2025)",
+        meta: "2nd Degree Diploma",
+        description: "Awarded for algorithmic problem solving and software implementation."
+    }
+]
 
 function createProject(name, stacks, description) {
     return { name: name, stacks: stacks, description: description };

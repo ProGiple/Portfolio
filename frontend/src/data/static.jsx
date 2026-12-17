@@ -1,4 +1,4 @@
-import { Home, User, Cpu, BarChart3 } from 'lucide-react';
+import { Home, User, Cpu, BarChart3, Mail, Box, GitBranch } from 'lucide-react';
 
 export const StackLevel = Object.freeze({
     NEWBIE: { display: 'Newbie', priority: 1 },
@@ -8,20 +8,23 @@ export const StackLevel = Object.freeze({
     LEAD: { display: 'Lead', priority: 30 },
 })
 
-function createStack(name, svgPath = null) {
-    return { name: name, svgPath: svgPath ? svgPath : name.toLowerCase() };
+function createStack(name, svgPath = null, svgVariant = 'original') {
+    return { name: name, svgPath: svgPath ? svgPath : name.toLowerCase(), svgVariant };
 }
 
 export const Stack = Object.freeze({
     HTML: createStack("HTML", "html5"),
     CSS: createStack("CSS", "css3"),
+    SCSS: createStack("SCSS", "sass"),
+    TailwindCSS: createStack("TailwindCSS", "tailwindcss"),
     JavaScript: createStack("JavaScript"),
+    TypeScript: createStack("TypeScript"),
     Node: createStack("Node.js", "nodejs"),
     Java: createStack("Java"),
     CSharp: createStack("C#", "csharp"),
+    DotNet: createStack(".NET", "dotnetcore"),
     Python: createStack("Python"),
     PHP: createStack("PHP"),
-    TypeScript: createStack("TypeScript"),
     C: createStack("C"),
     CPlusPlus: createStack("C++", "cplusplus"),
     Kotlin: createStack("Kotlin"),
@@ -29,17 +32,26 @@ export const Stack = Object.freeze({
     PostgreSQL: createStack("PostgreSQL"),
     SQL: createStack("SQL", "sqldeveloper"),
     MariaDB: createStack("MariaDB"),
+    SQLite: createStack("SQLite", "sqlite"),
+    Redis: createStack("Redis"),
     Git: createStack("Git"),
-    Yaml: createStack("Yaml"),
+    GitLab: createStack("GitLab"),
+    Yaml: createStack("YAML", "yaml"),
     WebStorm: createStack("WebStorm"),
     Vue: createStack("Vue.js", "vuejs"),
     VSCode: createStack("VSCode"),
     Vite: createStack("Vite", "vitejs"),
     Unity: createStack("Unity"),
     Ubuntu: createStack("Ubuntu"),
+    Linux: createStack("Linux"),
+    Bash: createStack("Bash"),
+    Docker: createStack("Docker"),
+    Kubernetes: createStack("Kubernetes"),
     Trello: createStack("Trello"),
-    SQLite: createStack("Sqlite"),
+    Jira: createStack("Jira"),
     Spring: createStack("Spring"),
+    Hibernate: createStack("Hibernate"),
+    JUnit: createStack("JUnit"),
     Ruby: createStack("Ruby"),
     Rust: createStack("Rust"),
     Rider: createStack("Rider"),
@@ -58,20 +70,23 @@ export const findStackEntryByName = (id) => {
     return Object.entries(Stack).find((e) => e[1].name === id);
 }
 
-function createSocialType(name, logoPath = '/socials/Platform={name}, Color=Original.svg') {
-    return {name: name, logoPath: logoPath.replace("{name}", name)};
+function createSocialType(name, logoPath = '/socials/Platform={name}, Color=Original.svg', icon = null) {
+    return { name: name, logoPath: logoPath ? logoPath.replace("{name}", name) : null, icon };
 }
 
 export const SocialType = Object.freeze({
     GitHub: createSocialType('Github'),
-    Youtube: createSocialType('YouTube'),
+    GitLab: createSocialType('GitLab', null, GitBranch),
     LinkedIn: createSocialType('LinkedIn'),
+    Modrinth: createSocialType('Modrinth', null, Box),
+    Youtube: createSocialType('YouTube'),
     Facebook: createSocialType('Facebook'),
     Twitter: createSocialType('X (Twitter)'),
     Twitch: createSocialType('Twitch'),
     Discord: createSocialType('Discord'),
     Instagram: createSocialType('Instagram'),
     Telegram: createSocialType('Telegram'),
+    Email: createSocialType('Email', null, Mail),
 })
 
 export const pageSettings = new Map([
