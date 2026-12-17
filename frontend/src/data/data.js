@@ -21,29 +21,29 @@ export const myStacks = [
     createStack(Stack.TypeScript, 2024, StackLevel.JUNIOR, true),
     createStack(Stack.JavaScript, 2023, StackLevel.MIDDLE, true),
     createStack(Stack.Kotlin, 2026, StackLevel.JUNIOR, true),
-    createStack(Stack.CSharp, 2025, StackLevel.JUNIOR, true),
+    createStack(Stack.CSharp, 2024, StackLevel.JUNIOR, true),
     createStack(Stack.DotNet, 2026, StackLevel.JUNIOR, true),
     createStack(Stack.Docker, 2025, StackLevel.JUNIOR, true),
     createStack(Stack.Kubernetes, 2026, StackLevel.NEWBIE, true),
-    createStack(Stack.Linux, 2024, StackLevel.MIDDLE, true),
-    createStack(Stack.Bash, 2024, StackLevel.JUNIOR),
+    createStack(Stack.Linux, 2023, StackLevel.MIDDLE, true),
+    createStack(Stack.Bash, 2023, StackLevel.JUNIOR),
     createStack(Stack.HTML, 2018, StackLevel.MIDDLE),
     createStack(Stack.CSS, 2020, StackLevel.MIDDLE),
     createStack(Stack.SCSS, 2024, StackLevel.MIDDLE),
     createStack(Stack.TailwindCSS, 2025, StackLevel.JUNIOR),
     createStack(Stack.Vite, 2023, StackLevel.MIDDLE),
-    createStack(Stack.Node, 2025, StackLevel.JUNIOR),
-    createStack(Stack.MySQL, 2025, StackLevel.MIDDLE, true, true),
+    createStack(Stack.Node, 2024, StackLevel.JUNIOR),
+    createStack(Stack.MySQL, 2024, StackLevel.MIDDLE, true, true),
     createStack(Stack.MariaDB, 2025, StackLevel.JUNIOR),
     createStack(Stack.SQLite, 2025, StackLevel.JUNIOR),
-    createStack(Stack.SQL, 2025, StackLevel.MIDDLE, true, true),
+    createStack(Stack.SQL, 2024, StackLevel.MIDDLE, true, true),
     createStack(Stack.Maven, 2024, StackLevel.MIDDLE),
     createStack(Stack.Gradle, 2025, StackLevel.JUNIOR),
-    createStack(Stack.Git, 2024, StackLevel.MIDDLE, true, true),
+    createStack(Stack.Git, 2023, StackLevel.MIDDLE, true, true),
     createStack(Stack.Yaml, 2024, StackLevel.SENIOR),
-    createStack(Stack.Jira, 2026, StackLevel.MIDDLE),
-    createStack(Stack.Trello, 2025, StackLevel.MIDDLE),
-    createStack(Stack.Unity, 2022, StackLevel.JUNIOR),
+    createStack(Stack.Jira, 2025, StackLevel.MIDDLE),
+    createStack(Stack.Trello, 2026, StackLevel.MIDDLE),
+    createStack(Stack.Unity, 2024, StackLevel.JUNIOR),
     createStack(Stack.Python, 2022, StackLevel.JUNIOR),
 ]
 
@@ -106,7 +106,7 @@ function createProject(name, stacks, description, links = {}, options = {}) {
 export const projects = {
     kinet: createProject(
         "Kinet Language & VM",
-        [ Stack.CPlusPlus, Stack.Linux, Stack.Git ],
+        [Stack.CPlusPlus, Stack.Linux, Stack.Git],
         [
             "Statically typed multi-paradigm programming language with a custom register-based virtual machine (kinet-vm), incremental GC, and *no-gc mode."
         ],
@@ -115,7 +115,7 @@ export const projects = {
     ),
     sateisland: createProject(
         "SateIsland",
-        [ Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git ],
+        [Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git],
         [
             "Modular Wayland Dynamic Island & desktop shell for Niri with Catmull-Rom GLSL audio spectrum, MPRIS controls, launcher, and Matugen theming."
         ],
@@ -124,7 +124,7 @@ export const projects = {
     ),
     audioflux: createProject(
         "AudioFlux",
-        [ Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git ],
+        [Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git],
         [
             "Real-time desktop audio-reactive music visualizer as a floating Wayland widget with Spotify, MPRIS, PulseAudio, and FFTW integration."
         ],
@@ -133,7 +133,7 @@ export const projects = {
     ),
     fluxflow: createProject(
         "FluxFlow",
-        [ Stack.CPlusPlus, Stack.Qt, Stack.PostgreSQL, Stack.Redis, Stack.SQLite ],
+        [Stack.CPlusPlus, Stack.Qt, Stack.PostgreSQL, Stack.Redis, Stack.SQLite],
         [
             "Cross-platform collaborative 2D infinite whiteboard desktop app (Miro-style) with real-time state sync and node linking."
         ],
@@ -142,7 +142,7 @@ export const projects = {
     ),
     desktoplyrics: createProject(
         "DesktopLyrics",
-        [ Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git ],
+        [Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git],
         [
             "Lightweight Linux desktop overlay for displaying synchronized song lyrics via MPRIS/D-Bus over Wayland."
         ],
@@ -151,7 +151,7 @@ export const projects = {
     ),
     fluxcava: createProject(
         "FluxCava",
-        [ Stack.CPlusPlus, Stack.Linux, Stack.Git ],
+        [Stack.CPlusPlus, Stack.Linux, Stack.Git],
         [
             "High-FPS terminal/native audio spectrum engine built in C++20 on PulseAudio and FFTW3 with -O3 native optimizations."
         ],
@@ -160,7 +160,7 @@ export const projects = {
     ),
     archcalculator: createProject(
         "ArchCalculator CLI",
-        [ Stack.CSharp, Stack.DotNet, Stack.Linux, Stack.Git ],
+        [Stack.CSharp, Stack.DotNet, Stack.Linux, Stack.Git],
         [
             "Cross-platform C# console calculator with extended math functions and number base conversion, compiled into a single-file NativeAOT Linux binary."
         ],
@@ -169,7 +169,7 @@ export const projects = {
     ),
     reposinstaller: createProject(
         "ReposInstaller",
-        [ Stack.CSharp, Stack.DotNet, Stack.Git ],
+        [Stack.CSharp, Stack.DotNet, Stack.Git],
         [
             "Interactive .NET CLI utility for querying, validating, and batch-installing project repositories with structured commands."
         ],
@@ -178,7 +178,7 @@ export const projects = {
     ),
     soundMint: createProject(
         "SoundMint",
-        [ Stack.Java, Stack.Maven, Stack.CSS, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.CSS, Stack.Git],
         [
             "A JavaFX desktop player for local audio tracks and playlists with XML/CSS animated UI."
         ],
@@ -187,7 +187,7 @@ export const projects = {
     ),
     portfolio: createProject(
         "ProGiple's Portfolio",
-        [ Stack.HTML, Stack.SCSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite ],
+        [Stack.HTML, Stack.SCSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite],
         [
             "A React SPA portfolio with animations, project documentation, and live GitHub analytics."
         ],
@@ -196,7 +196,7 @@ export const projects = {
     ),
     lunamoon_site: createProject(
         "LunaMoon-Site",
-        [ Stack.HTML, Stack.CSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite ],
+        [Stack.HTML, Stack.CSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite],
         [
             "An auto-donation website for accepting payments, written using the React framework."
         ],
@@ -205,7 +205,7 @@ export const projects = {
     ),
     adminSystem: createProject(
         "Telegram Admin System",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Spring ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Spring],
         [
             "A project team management system via a Telegram bot powered by Spring."
         ],
@@ -214,7 +214,7 @@ export const projects = {
     ),
     tgtodstransfer: createProject(
         "TGtoDsTransfer",
-        [ Stack.Java, Stack.Maven, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Git],
         [
             "Java bridge service for forwarding and synchronizing messages/media between Telegram and Discord channels."
         ],
@@ -223,7 +223,7 @@ export const projects = {
     ),
     cubehead_auction: createProject(
         "CubeHeadAuction",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Redis, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.Redis, Stack.Git],
         [
             "High-load trading auction house plugin with Caffeine/Redis caching, enchantment filters, and race-condition protection."
         ],
@@ -232,7 +232,7 @@ export const projects = {
     ),
     cubehead_duels: createProject(
         "CubeHeadDuels & Practice",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml, Stack.Git],
         [
             "Competitive 1v1-5v5 duels and practice arena system with private rooms, commissions, and bossbar match tracking."
         ],
@@ -241,7 +241,7 @@ export const projects = {
     ),
     cubehead_boss: createProject(
         "CubeHeadBoss",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "Scheduled world boss encounter system with custom abilities, phase mechanics, and configurable spawn timetables."
         ],
@@ -250,7 +250,7 @@ export const projects = {
     ),
     cubehead_cosmetics: createProject(
         "CubeHeadCosmetics",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml],
         [
             "Player cosmetics engine managing titles, prefixes, chat styles, name colors, and ProtocolLib visual effects."
         ],
@@ -259,7 +259,7 @@ export const projects = {
     ),
     cubehead_enderchest: createProject(
         "CubeHeadEnderChest",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml],
         [
             "Expandable multi-page ender chest system with blacklist rules, dynamic slot pricing, and Vault/PlayerPoints integration."
         ],
@@ -268,7 +268,7 @@ export const projects = {
     ),
     cubehead_items: createProject(
         "CubeHeadItems",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "Custom items framework with WorldGuard region checks, custom model skins, Bedrock (Floodgate) support, and visual cooldowns."
         ],
@@ -277,7 +277,7 @@ export const projects = {
     ),
     cubehead_enchantments: createProject(
         "CubeHeadEnchantments",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "Custom multi-level enchantment engine (I-V) integrated with WorldGuard, custom items, and clan protections."
         ],
@@ -286,7 +286,7 @@ export const projects = {
     ),
     cubehead_spawners: createProject(
         "CubeHeadSpawners",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "Upgradable mob spawner system with collectible spawner shards, property slots, and stat progression."
         ],
@@ -295,7 +295,7 @@ export const projects = {
     ),
     cubehead_trialchamber: createProject(
         "CubeHeadTrialChamber",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "Wave-based Trial Chamber server event built on SateEvents with block regeneration, key mechanics, and dynamic scaling."
         ],
@@ -304,7 +304,7 @@ export const projects = {
     ),
     cubehead_duoteams: createProject(
         "CubeHeadDuoTeams",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.SQL ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.SQL],
         [
             "Team/party plugin with shared containers, PvP toggles, invite cooldowns, and MySQL persistence."
         ],
@@ -313,7 +313,7 @@ export const projects = {
     ),
     cubehead_dailybonus: createProject(
         "CubeHeadDailyBonus",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.SQL ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.SQL],
         [
             "Async MySQL-backed daily rewards system with separate Java and Bedrock (Floodgate) join delay handling."
         ],
@@ -322,7 +322,7 @@ export const projects = {
     ),
     cubehead_gps: createProject(
         "CubeHeadGPS",
-        [ Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git ],
+        [Stack.Java, Stack.Maven, Stack.Yaml, Stack.Git],
         [
             "In-game hologram waypoint navigator powered by DecentHolograms showing live distance to target coordinates."
         ],
@@ -331,7 +331,7 @@ export const projects = {
     ),
     lunaclans: createProject(
         "LunaClans",
-        [ Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.MySQL, Stack.Yaml],
         [
             "Full-featured clan system with Vault, PacketEvents, PlaceholderAPI, WorldGuard, and SateChat integration."
         ],
@@ -340,7 +340,7 @@ export const projects = {
     ),
     lunaspring: createProject(
         "LunaSpring",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Yaml],
         [
             "Multi-purpose library for server plugin development with utilities, helper classes, and annotation-based development."
         ],
@@ -349,7 +349,7 @@ export const projects = {
     ),
     dispersion: createProject(
         "Dispersion",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.SQL, Stack.MySQL],
         [
             "Lightweight Java framework providing annotation-driven database management, scripting, and custom config file handling."
         ],
@@ -358,7 +358,7 @@ export const projects = {
     ),
     sateevents: createProject(
         "SateEvents",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Modular server events and world activities engine for Paper/Purpur with configurable phases, loot tables, and bossbar tracking."
         ],
@@ -367,7 +367,7 @@ export const projects = {
     ),
     satevelocitytools: createProject(
         "SateVelocityTools",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Utility suite for Velocity proxy servers providing cross-server routing, moderation, and administrative tools."
         ],
@@ -376,7 +376,7 @@ export const projects = {
     ),
     saterocket: createProject(
         "SateRocket",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Space-themed interplanetary rocket travel plugin connecting custom planets with fuel and launch mechanics."
         ],
@@ -385,7 +385,7 @@ export const projects = {
     ),
     satespacecargo: createProject(
         "SateSpaceCargo",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Space cargo drop event plugin delivering orbital supply crates across custom planetary worlds."
         ],
@@ -394,7 +394,7 @@ export const projects = {
     ),
     satecustomitems: createProject(
         "SateCustomItems",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Modular custom items plugin with configurable attributes, abilities, and YAML-driven item definitions."
         ],
@@ -403,7 +403,7 @@ export const projects = {
     ),
     sateenderchest2: createProject(
         "SateEnderChest2",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.Yaml],
         [
             "Second-generation expandable ender chest plugin with database persistence and permission-based slots."
         ],
@@ -412,7 +412,7 @@ export const projects = {
     ),
     satespawnerapi: createProject(
         "SateSpawnerAPI",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Developer API for managing, tracking, and customizing mob spawner behavior on Paper/Spigot servers."
         ],
@@ -421,7 +421,7 @@ export const projects = {
     ),
     hotbed: createProject(
         "Hotbed",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Custom mob spawner & container management plugin with YAML-driven spawn zones and GUI pages."
         ],
@@ -430,7 +430,7 @@ export const projects = {
     ),
     sateschematics: createProject(
         "SateSchematics",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Flexible library for loading and pasting custom structures using a YAML-based schematic format."
         ],
@@ -439,7 +439,7 @@ export const projects = {
     ),
     satemenus: createProject(
         "SateMenus",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Custom plugin for game menus on a Minecraft server with a convenient in-game visual editor."
         ],
@@ -448,7 +448,7 @@ export const projects = {
     ),
     satesafesapi: createProject(
         "SateSafesAPI",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Lightweight library for creating and managing locked safes anywhere on the server."
         ],
@@ -457,7 +457,7 @@ export const projects = {
     ),
     sateshop: createProject(
         "SateShop",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL],
         [
             "Custom-written plugin for an in-game store with discounts, scheduled sales, and gift certificates."
         ],
@@ -466,7 +466,7 @@ export const projects = {
     ),
     sateshards: createProject(
         "SateShards",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL],
         [
             "Custom plugin adding armor and weapon upgrade shards applied through the smithing table."
         ],
@@ -475,7 +475,7 @@ export const projects = {
     ),
     saterino: createProject(
         "SateRINO",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL],
         [
             "Minecraft server plugin that adds a dynamic server-wide item buyer with quotas."
         ],
@@ -484,7 +484,7 @@ export const projects = {
     ),
     sateplanet: createProject(
         "SatePlanet",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Space-themed plugin adding custom planets with configurable gravity and radiation mechanics."
         ],
@@ -493,7 +493,7 @@ export const projects = {
     ),
     satechat: createProject(
         "SateChat",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Multifunctional chat plugin allowing full management of game chat channels and moderation."
         ],
@@ -502,7 +502,7 @@ export const projects = {
     ),
     satewaips: createProject(
         "SateWaips",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL],
         [
             "Utility library with automated routines for performing fast, safe server wipes."
         ],
@@ -511,7 +511,7 @@ export const projects = {
     ),
     satejewels: createProject(
         "SateJewels",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL],
         [
             "Plugin library for creating additional server currency with async database support."
         ],
@@ -520,7 +520,7 @@ export const projects = {
     ),
     satepillars: createProject(
         "SatePillars",
-        [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
+        [Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml],
         [
             "Minigame plugin where players spawn on pillars in the void and receive a random item every 5 seconds."
         ],
