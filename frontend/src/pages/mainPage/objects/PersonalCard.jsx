@@ -44,11 +44,6 @@ export default function PersonalCard() {
     return (
         <>
             <div className={styles.personalCard}>
-                <div className={styles.statusBadge}>
-                    <span className={styles.statusDot} />
-                    <span>{profile.availability}</span>
-                </div>
-
                 <div className={styles.nameCard}>
                     <motion.div className={styles.nameCardItem} drag dragConstraints={{ left: -35, right: 35, top: -35, bottom: 35 }} >
                         <img
@@ -71,32 +66,35 @@ export default function PersonalCard() {
                         </h2>
 
                         {profile.description.map((line, index) => <h4 key={index}>{line}</h4>)}
-
-                        <div className={styles.metaRow}>
-                            <span className={styles.metaChip}>
-                                <MapPin size={14} />
-                                {profile.location}
-                            </span>
-                            <button
-                                type="button"
-                                onClick={handleCopyEmail}
-                                className={`${styles.metaChip} ${styles.metaButton}`}
-                                title="Copy email address"
-                            >
-                                {copied ? <Check size={14} /> : <Copy size={14} />}
-                                {copied ? "Copied!" : profile.email}
-                            </button>
-                        </div>
                     </div>
                 </div>
 
-                <div className={styles.actionsRow}>
+                <div className={styles.metaRow}>
+                    <a
+                        href="https://www.google.com/maps/place/Minsk,+Belarus/@53.9006,27.5590,12z"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.metaChip}
+                        title="View location on map"
+                    >
+                        <MapPin size={14} />
+                        <span>{profile.location}</span>
+                    </a>
+                    <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className={styles.metaChip}
+                        title="Copy email address"
+                    >
+                        {copied ? <Check size={14} /> : <Copy size={14} />}
+                        <span>{copied ? "Copied!" : profile.email}</span>
+                    </button>
                     <a
                         href={profile.resumeUrl}
                         download="Vladislav_Snytko_Resume.pdf"
-                        className={styles.resumeButton}
+                        className={styles.metaChip}
                     >
-                        <Download size={16} />
+                        <Download size={14} />
                         <span>Download Resume</span>
                     </a>
                 </div>
@@ -106,6 +104,11 @@ export default function PersonalCard() {
                         <SocialLink link={link} key={index} styleClass={styles.socialItem} />
                     ))}
                 </nav>
+
+                <div className={styles.statusBadge}>
+                    <span className={styles.statusDot} />
+                    <span>{profile.availability}</span>
+                </div>
             </div>
         </>
     )

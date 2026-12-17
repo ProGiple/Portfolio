@@ -2,8 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import MainPage from './pages/mainPage/MainPage.jsx'
-import { createBrowserRouter, Navigate, Outlet, RouterProvider } from "react-router-dom";
-import Header from "@pages/header/Header.jsx";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import RootLayout from "@pages/RootLayout.jsx";
 import AboutPage from "@pages/about/AboutPage.jsx";
 import StatsPage from "@pages/stats/StatsPage.jsx";
 import ProjectsPage from "@pages/projects/main/ProjectsPage.jsx";
@@ -13,18 +13,7 @@ import ErrorPage from "@pages/errorPage/ErrorPage.jsx";
 const main_router = createBrowserRouter([
     {
         path: "/",
-        element: (
-            <>
-                <header>
-                    <div className="container" id="header">
-                        <Header />
-                    </div>
-                </header>
-                <main className="container" id="root">
-                    <Outlet />
-                </main>
-            </>
-        ),
+        element: <RootLayout />,
         errorElement: <ErrorPage />,
         children: [
             {

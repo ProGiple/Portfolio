@@ -56,8 +56,8 @@ export default function StackCard({ stackCompound }) {
                 onMouseEnter={() => handleHoverEvent()}
                 onMouseLeave={() => handleLeaveEvent()}>
                 <div className={styles.indicators}>
-                    {isMain ? <img className={styles.pushpin} src={`/stack/pushpin.svg`} alt="Pushpin"/> : '' }
-                    {inActiveLearning ? <div className={styles.learningCircle} /> : '' }
+                    {isMain ? <img className={styles.pushpin} src={`/stack/pushpin.svg`} alt="Main stack" title="Main stack" /> : '' }
+                    {inActiveLearning ? <div className={styles.learningCircle} title="Actively using / learning" /> : '' }
                 </div>
                 
                 {stack.name}

@@ -41,10 +41,26 @@ export default function MyStacksBox() {
     }
 
     return (
-        <motion.div variants={containerVariants} initial={containerAnimated ? false : "hidden"} animate="visible" className={styles.stacks}>
-            {
-                sortedStacks.map((stack) => <StackCard key={stack.stack.name} stackCompound={stack} />)
-            }
-        </motion.div>
+        <>
+            <div className={styles.stackLegend}>
+                <span className={styles.legendItem}>
+                    <img src="/stack/pushpin.svg" alt="Main stack" className={styles.legendPin} />
+                    <span>Main stack</span>
+                </span>
+                <span className={styles.legendItem}>
+                    <span className={styles.legendDot} />
+                    <span>Active / learning</span>
+                </span>
+                <span className={styles.legendItem}>
+                    <span className={styles.legendPlain} />
+                    <span>Paused / legacy</span>
+                </span>
+            </div>
+            <motion.div variants={containerVariants} initial={containerAnimated ? false : "hidden"} animate="visible" className={styles.stacks}>
+                {
+                    sortedStacks.map((stack) => <StackCard key={stack.stack.name} stackCompound={stack} />)
+                }
+            </motion.div>
+        </>
     )
 }

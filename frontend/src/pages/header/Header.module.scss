@@ -35,6 +35,10 @@
   padding: 5px 20px;
   background-color: transparent;
   border-radius: 4px;
+  border: 1px solid transparent;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 
   font-size: 16px;
   cursor: pointer;
@@ -57,16 +61,16 @@
 
   &.selected {
     border-radius: 12px;
-    border-top: 1px solid rgba(207, 219, 219, 0.15);
-    background-color: rgba(124, 134, 134, 0.15);
+    border-color: rgba($neon_rgb_kit, 0.35);
+    background-color: rgba(124, 134, 134, 0.16);
     color: white;
 
     transition: 0.25s;
     box-shadow: $shadow;
 
     &:hover {
-      border-top: 1px solid rgba(207, 219, 219, 0.22);
-      background-color: rgba(124, 134, 134, 0.22);
+      border-color: rgba($neon_rgb_kit, 0.55);
+      background-color: rgba(124, 134, 134, 0.24);
       transform: translateY(-2px);
     }
   }
