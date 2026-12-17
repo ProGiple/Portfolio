@@ -1,0 +1,139 @@
+@use "@/variables.module.scss" as *;
+
+.header_box {
+  width: 100%;
+  height: max-content;
+
+  display: grid;
+  grid-template-columns: auto 3fr;
+  gap: 1rem;
+}
+
+.portfolio_title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  color: white;
+  text-shadow: $neon_shadow1;
+}
+
+.navigator_box {
+  height: max-content;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+
+  justify-content: end;
+}
+
+.navigator_button {
+  width: auto;
+  margin: 0 1%;
+  padding: 5px 20px;
+  background-color: transparent;
+  border-radius: 4px;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+
+  $shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+
+  span {
+    display: inline;
+  }
+
+  > .nav_icon {
+    margin-right: 5px;
+  }
+
+  &.selected {
+    border-radius: 12px;
+    border-top: 1px solid rgba(207, 219, 219, 0.15);
+    background-color: rgba(124, 134, 134, 0.15);
+    color: white;
+
+    transition: 0.25s;
+    box-shadow: $shadow;
+
+    &:hover {
+      border-top: 1px solid rgba(207, 219, 219, 0.22);
+      background-color: rgba(124, 134, 134, 0.22);
+      transform: translateY(-2px);
+    }
+  }
+
+  &:not(.selected) {
+    transition: 0.3s;
+
+    &:hover {
+      border-radius: 12px;
+      box-shadow: $shadow;
+      background-color: rgba(210, 217, 217, 0.13);
+      transform: translateY(-2px);
+      color: white;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navigator_button {
+    border-radius: 8px;
+    padding: 5px 20px;
+
+    > .nav_icon {
+      margin: 0;
+    }
+
+    > span {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 945px) {
+  .portfolio_title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 880px) {
+  .portfolio_title {
+    font-size: 14px;
+  }
+
+  .navigator_button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 810px) {
+  .navigator_button {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 521px) {
+  .header_box {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .portfolio_title {
+    display: none;
+  }
+
+  .navigator_box {
+    justify-content: center;
+  }
+}

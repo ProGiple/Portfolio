@@ -1,0 +1,45 @@
+stop.github_calendar_container {
+  padding: 20px;
+  background-color: rgba(13, 17, 23, 0.26);
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+  }
+}
+
+.calendar_scroll_wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+
+  -webkit-overflow-scrolling: touch;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  & > div {
+    min-width: 800px;
+  }
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(91, 15, 255, 0.4);
+    border-radius: 4px;
+  }
+}

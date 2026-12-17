@@ -1,0 +1,42 @@
+@use "@/variables.module.scss" as *;
+
+.about_me_box {
+  background-color: rgba(9, 9, 9, 0.15);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 3px 15px 8px rgba(0, 0, 0, 0.1);
+
+  display: inline-block;
+  text-align: start;
+
+  > h1, h2, h3, h4 {
+    text-shadow: $neon_shadow1;
+    transition: 0.4s;
+    width: max-content;
+
+    &:hover {
+      color: $neon_rgb_kit;
+    }
+  }
+
+  > h1 {
+    font-size: 36px;
+    margin: 20px;
+  }
+
+  > p {
+    color: white;
+  }
+
+  * strong {
+    text-shadow: $neon_shadow1;
+  }
+
+  > hr {
+    $margin: 25px;
+
+    width: 100%;
+    margin-top: $margin;
+    margin-bottom: $margin;
+  }
+}

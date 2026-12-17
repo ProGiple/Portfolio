@@ -1,0 +1,17 @@
+$neon_rgb_kit: rgb(255, 0, 144);
+$svg_to_neon_pink: invert(13%) sepia(95%) saturate(7355%) hue-rotate(323deg) brightness(98%) contrast(110%);
+$neon_shadow1: 0 0 5px rgba($neon_rgb_kit, 0.7),
+  0 0 10px rgba($neon_rgb_kit, 0.5),
+  0 0 20px rgba($neon_rgb_kit, 0.3),
+  0 0 40px rgba($neon_rgb_kit, 0.2),
+  0 0 80px rgba($neon_rgb_kit, 0.1);
+$box_shadow1: 0 0 5px rgba(10, 10, 10, 0.7),
+  0 0 10px rgba(10, 10, 10, 0.5),
+  0 0 20px rgba(10, 10, 10, 0.3);
+$img_shadow1: 0 0 9px rgba(255, 255, 255, 1.0);
+$img_shadow2: 0 0 5px rgba(255, 255, 255, 0.7),
+  0 0 10px rgba(255, 255, 255, 0.7),
+  0 0 20px rgba(255, 255, 255, 0.7),
+  0 0 40px rgba(255, 255, 255, 0.7);
+$img_to_white: grayscale(100%) invert(100%) brightness(200%);
+$img_to_revert: grayscale(0) invert(0) brightness(100%);
