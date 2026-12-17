@@ -1,6 +1,12 @@
 name: Update GitHub Stats Snapshot
 
 on:
+  push:
+    branches:
+      - master
+      - main
+    paths-ignore:
+      - "frontend/public/github-stats.json"
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
