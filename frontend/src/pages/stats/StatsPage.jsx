@@ -1,30 +1,149 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
+import { ExternalLink, GitFork, Star } from 'lucide-react';
 import styles from "./StatsPage.module.scss";
 
-const metrics = [
+const CACHE_KEY = "github_stats_cache_v1";
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
+const careerMetrics = [
     { value: "3+ Years", label: "Commercial & Project Experience" },
     { value: "90+", label: "Custom Plugins Built" },
     { value: "20+", label: "High-Load Server Modules" },
     { value: "ICPC '26", label: "Quarterfinalist (Java)" },
 ];
 
+const langColors = {
+    Java: "#b07219",
+    "C++": "#f34b7d",
+    JavaScript: "#f1e05a",
+    TypeScript: "#3178c6",
+    "C#": "#178600",
+    QML: "#44a51c",
+    HTML: "#e34c26",
+    CSS: "#563d7c",
+    SCSS: "#c6538c",
+    Python: "#3572A5",
+    Kotlin: "#A97BFF",
+};
+
 export default function StatsPage() {
-    const [hiddenWidgets, setHiddenWidgets] = useState({});
+    const [githubData, setGithubData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     const customTheme = {
         light: ['#ebedf0', '#d398ff', '#c071ff', '#a94af8', '#216e39'],
         dark: ['#1b1622', '#422667', '#33007c', '#5b01d9', '#5b0fff'],
     };
 
-    const hideWidget = (key) => {
-        setHiddenWidgets((prev) => ({ ...prev, [key]: true }));
-    };
+    useEffect(() => {
+        let cancelled = false;
+
+        const loadStats = async () => {
+            try {
+                const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS && cached.user && cached.repos) {
+                        if (!cancelled) {
+                            setGithubData({ user: cached.user, repos: cached.repos });
+                            setLoading(false);
+                        }
+                        return;
+                    }
+                }
+            } catch {
+                // ignore cache read errors
+            }
+
+            try {
+                const [userRes, reposRes] = await Promise.all([
+                    fetch("https://api.github.com/users/ProGiple"),
+                    fetch("https://api.github.com/users/ProGiple/repos?per_page=100&sort=updated")
+                ]);
+
+                if (!userRes.ok || !reposRes.ok) {
+                    throw new Error(`GitHub API error (${userRes.status}/${reposRes.status})`);
+                }
+
+                const [user, repos] = await Promise.all([userRes.json(), reposRes.json()]);
+
+                try {
+                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+                        timestamp: Date.now(),
+                        user,
+                        repos
+                    }));
+                } catch {
+                    // ignore cache write errors
+                }
+
+                if (!cancelled) {
+                    setGithubData({ user, repos });
+                    setError(null);
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(err.message || "Failed to load GitHub data");
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadStats();
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const analytics = useMemo(() => {
+        if (!githubData) return null;
+        const { user, repos } = githubData;
+        const ownRepos = repos.filter((r) => !r.fork);
+        const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+        const totalForks = ownRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
+        const activeSince = user.created_at ? new Date(user.created_at).getFullYear() : "2023";
+
+        const langCounts = new Map();
+        for (const repo of ownRepos) {
+            if (repo.language) {
+                langCounts.set(repo.language, (langCounts.get(repo.language) || 0) + 1);
+            }
+        }
+
+        const totalWithLang = [...langCounts.values()].reduce((a, b) => a + b, 0) || 1;
+        const topLanguages = [...langCounts.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 7)
+            .map(([name, count]) => ({
+                name,
+                count,
+                percent: Math.round((count / totalWithLang) * 100),
+                color: langColors[name] || "#ff0090"
+            }));
+
+        const recentRepos = [...ownRepos]
+            .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+            .slice(0, 6);
+
+        return {
+            publicRepos: user.public_repos ?? ownRepos.length,
+            totalStars,
+            totalForks,
+            activeSince,
+            topLanguages,
+            recentRepos
+        };
+    }, [githubData]);
 
     return (
         <div className={styles.stats_page}>
             <div className={styles.metrics_grid}>
-                {metrics.map((metric) => (
+                {careerMetrics.map((metric) => (
                     <div key={metric.label} className={styles.metric_card}>
                         <span className={styles.metric_value}>{metric.value}</span>
                         <span className={styles.metric_label}>{metric.label}</span>
@@ -46,42 +165,106 @@ export default function StatsPage() {
                 </div>
             </div>
 
-            {(!hiddenWidgets.stats || !hiddenWidgets.langs || !hiddenWidgets.streak) && (
-                <div className={styles.widgets_section}>
-                    <h3>GitHub Analytics</h3>
-                    <div className={styles.widgets_row}>
-                        {!hiddenWidgets.stats && (
-                            <a href="https://github.com/ProGiple" target="_blank" rel="noopener noreferrer">
-                                <img
-                                    src="https://github-readme-stats.vercel.app/api?username=ProGiple&show_icons=true&hide=stars,prs&count_private=true&title_color=ff0090&text_color=e2e8f0&icon_color=ff0090&bg_color=0f1117&border_color=2e303a&border_radius=10"
-                                    alt="GitHub Stats"
-                                    onError={() => hideWidget('stats')}
-                                />
-                            </a>
-                        )}
-                        {!hiddenWidgets.langs && (
-                            <a href="https://github.com/ProGiple" target="_blank" rel="noopener noreferrer">
-                                <img
-                                    src="https://github-readme-stats.vercel.app/api/top-langs/?username=ProGiple&layout=compact&langs_count=8&title_color=ff0090&text_color=e2e8f0&icon_color=ff0090&bg_color=0f1117&border_color=2e303a&border_radius=10&custom_title=Top%20Languages"
-                                    alt="Top Languages"
-                                    onError={() => hideWidget('langs')}
-                                />
-                            </a>
-                        )}
+            <div className={styles.analytics_section}>
+                <h3>Live GitHub Analytics</h3>
+
+                {loading && (
+                    <div className={styles.status_note}>Loading live data from GitHub API...</div>
+                )}
+
+                {!loading && error && (
+                    <div className={styles.status_note}>
+                        Could not fetch live GitHub stats right now ({error}).{" "}
+                        <a href="https://github.com/ProGiple" target="_blank" rel="noopener noreferrer">
+                            View profile on GitHub
+                        </a>
                     </div>
-                    {!hiddenWidgets.streak && (
-                        <div className={styles.streak_row}>
-                            <a href="https://github.com/ProGiple" target="_blank" rel="noopener noreferrer">
-                                <img
-                                    src="https://github-readme-streak-stats.herokuapp.com/?user=ProGiple&theme=dark&background=0f1117&border=2e303a&border_radius=10&ring=ff0090&fire=ff0090&currStreakLabel=ff0090&sideLabels=e2e8f0&currStreakNum=ffffff&sideNums=ffffff&dates=94a3b8"
-                                    alt="GitHub Streak"
-                                    onError={() => hideWidget('streak')}
-                                />
-                            </a>
+                )}
+
+                {!loading && analytics && (
+                    <>
+                        <div className={styles.metrics_grid}>
+                            <div className={styles.metric_card}>
+                                <span className={styles.metric_value}>{analytics.publicRepos}</span>
+                                <span className={styles.metric_label}>Public Repositories</span>
+                            </div>
+                            <div className={styles.metric_card}>
+                                <span className={styles.metric_value}>{analytics.totalStars}</span>
+                                <span className={styles.metric_label}>Total Stars</span>
+                            </div>
+                            <div className={styles.metric_card}>
+                                <span className={styles.metric_value}>{analytics.totalForks}</span>
+                                <span className={styles.metric_label}>Total Forks</span>
+                            </div>
+                            <div className={styles.metric_card}>
+                                <span className={styles.metric_value}>{analytics.activeSince}</span>
+                                <span className={styles.metric_label}>On GitHub Since</span>
+                            </div>
                         </div>
-                    )}
-                </div>
-            )}
+
+                        <div className={styles.analytics_split}>
+                            <div className={styles.panel}>
+                                <h4>Top Languages (by repositories)</h4>
+                                <div className={styles.lang_list}>
+                                    {analytics.topLanguages.map((lang) => (
+                                        <div key={lang.name} className={styles.lang_item}>
+                                            <div className={styles.lang_header}>
+                                                <span className={styles.lang_name}>
+                                                    <span className={styles.lang_dot} style={{ backgroundColor: lang.color }} />
+                                                    {lang.name}
+                                                </span>
+                                                <span className={styles.lang_meta}>
+                                                    {lang.count} repos · {lang.percent}%
+                                                </span>
+                                            </div>
+                                            <div className={styles.lang_bar_track}>
+                                                <div
+                                                    className={styles.lang_bar_fill}
+                                                    style={{ width: `${lang.percent}%` }}
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className={styles.panel}>
+                                <h4>Recently Updated Repositories</h4>
+                                <div className={styles.repo_list}>
+                                    {analytics.recentRepos.map((repo) => (
+                                        <a
+                                            key={repo.id}
+                                            href={repo.html_url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={styles.repo_row}
+                                        >
+                                            <div className={styles.repo_info}>
+                                                <span className={styles.repo_name}>
+                                                    {repo.name}
+                                                    <ExternalLink size={12} />
+                                                </span>
+                                                <span className={styles.repo_meta}>
+                                                    {repo.language || "Markdown"} · updated{" "}
+                                                    {new Date(repo.pushed_at).toLocaleDateString("en-US", {
+                                                        month: "short",
+                                                        day: "numeric",
+                                                        year: "numeric"
+                                                    })}
+                                                </span>
+                                            </div>
+                                            <div className={styles.repo_counts}>
+                                                <span><Star size={13} /> {repo.stargazers_count}</span>
+                                                <span><GitFork size={13} /> {repo.forks_count}</span>
+                                            </div>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                )}
+            </div>
         </div>
     );
-};
+}
