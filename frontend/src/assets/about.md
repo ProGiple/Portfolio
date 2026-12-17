@@ -1,40 +1,49 @@
-# Preface
+# About Me
 ***
 
-Hi! My name is **Vlad**, and I’m a full-stack developer. On this page, I’d like to tell you a little about myself.
+Hi! My name is **Vladislav (ProGiple)**, and I'm a **Backend / Fullstack Developer** based in **Minsk, Belarus** with **3+ years** of commercial and project experience (main stack: **Java** and **React**).
 
-My main languages are **Java, JavaScript, C#, C++, HTML and CSS.**
+I focus on high-load server systems, custom frameworks and libraries (Reflection API, annotations), native Linux/desktop apps, and modern web applications. GitHub only shows part of my work, since most projects were built for commercial clients or live in private repositories — I'm always happy to walk through architecture and recent code during a technical interview.
 
-<br>
+I use **Linux** daily (**CachyOS / Wayland / Niri**) and feel comfortable with the terminal, Docker/Kubernetes, and VDS/VPS administration. I use AI tools selectively for routine automation and faster learning, while designing the architecture and writing **over 95% of the codebase myself**.
 
-While gaining experience, I created quite a few projects in **different languages,** but most of them were still written in **Java.**
+---
 
-<br>
-
-I began my Java training on **July 19, 2024**. At the time, I owned and developed my own Minecraft server and wanted to start programming my own plugins for it. That's how my Java journey began. Before that, **back in 2018**, I'd been studying website architecture in HTML and CSS. But because I was only 9 years old at the time, it dragged on **until 2023**, when I began learning **React.**
-
-<br>
-
-# Java
+# Backend, High-Load & QA Engineering
 ***
 
-As I already mentioned, **I began my Java journey in 2024.** At that time, I didn't study the basics of programming, but immediately moved on to what **I needed more-developing for Bukkit.** After I met a new friend who began teaching me programming, **I returned to the roots of Java** and learned to write other projects unrelated to Minecraft. These projects included various **Telegram and Discord bots** written in **Spring**, a desktop app for listening to music and creating playlists, and various **development utilities.**
+I began my Java journey in **2024** while building plugins for my own Minecraft server, and quickly grew into full backend engineering, distributed caching, and high-load server architecture.
 
-<br>
+- **Java Backend & Ecosystem**: Java 21 / 17 / 16 / 8, Spring, Hibernate / JPA, Jakarta Servlets / JSP / JSTL (Apache Tomcat), REST API, JavaFX, Maven, Gradle, Caffeine, and custom annotation-driven libraries.
+- **Databases & Caching**: PostgreSQL, MySQL, MariaDB, SQLite (complex `SELECT`/`JOIN` queries, aggregations, integrity checks), and Redis (`Jedis`, `Redisson`).
+- **QA & Performance**: Alongside development, I have a solid background in QA — writing testable code, covering logic with **JUnit 5**, catching race conditions, dupe exploits, and cache/DB desyncs, reading Java stack traces in Linux logs, and profiling TPS and memory leaks with **spark**.
+- **Team Workflow**: Worked in Agile teams (Scrum, Kanban) alongside QA engineers using **Jira** and **Trello**.
 
-As I gained experience, I learned about **multithreading, asynchrony, various principles, concepts, and methodologies,** and I also learned to think about **object-oriented programming** at the level of the object logic itself. Now I can confidently say that I can write **new projects very well,** with the ability to easily extend them, because I always write code that is as flexible as possible, making it easy to work with and refine in the future.
+---
 
-<br>
-
-# Frontend
+# Systems & Native Linux Software
 ***
 
-I started studying front-end development quite a while ago, when I became interested in programming. I was only nine years old at the time, but that didn't stop me from learning new things. **However, due to my age,** I preferred being outside rather than sitting 24/7 in front of my still-weak computer, which is why my studies dragged **on until 2023.**
+Beyond backend services, I build native desktop tools and Wayland utilities in **C++20** and **Qt 6 / QML** with **GLSL** shaders:
 
-<br>
+- **SateIsland**: Modular Wayland Dynamic Island & desktop shell for Niri with a Catmull-Rom GLSL audio spectrum, MPRIS controls, app launcher, and Matugen theming.
+- **AudioFlux**: Real-time audio-reactive floating Wayland widget with Spotify, MPRIS, PulseAudio, and FFTW integration.
+- **FluxFlow**: Cross-platform collaborative 2D infinite whiteboard (Miro-style) backed by PostgreSQL, Redis, and SQLite.
+- **ArchCalculator CLI**: Cross-platform C# console calculator compiled into a single-file NativeAOT Linux binary.
 
-In 2023, I began **studying the structure, styles, and syntax of front-end development in earnest.** However, by then, I was already busy with my Minecraft server, which slowed my learning. **In 2024, I completely abandoned that idea** and discovered something new: **Java.**
+---
 
-<br>
+# Frontend & Web
+***
 
-I returned to **HTML, CSS, and Javascript** more than once, **learning more and more, practicing, and creating new websites,** each with increasingly advanced functionality and styles. **Now I write projects completely without any help;** for example, I made this portfolio myself.
+I started exploring HTML and CSS back in **2018**, and returned to serious frontend development in **2023** with **React**. Today I build responsive SPAs and web apps using **React, TypeScript, JavaScript, Vite, SCSS, TailwindCSS, Framer Motion**, and **Node.js**.
+
+---
+
+# Education & Achievements
+***
+
+- **Belarusian State Academy of Communications (BSAC), Minsk** — 3rd-year student, Software Testing (in progress).
+- **ICPC Qualification (2026)** — Quarterfinalist of the 29th Belarusian Team Programming Championship (competitive programming in Java: fast I/O, graphs/BFS, binary search on the answer, two pointers, prefix sums, modular arithmetic).
+- **"Top Student of the Year" Award (2026)** — Laureate for academic results.
+- **District Olympiad in Computer Science & Programming (2025)** — 2nd Degree Diploma.

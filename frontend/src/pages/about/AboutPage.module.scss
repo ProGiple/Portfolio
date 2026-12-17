@@ -1,41 +1,77 @@
 @use "@/variables.module.scss" as *;
 
 .about_me_box {
-  background-color: rgba(9, 9, 9, 0.15);
-  padding: 12px;
-  border-radius: 8px;
-  box-shadow: 3px 15px 8px rgba(0, 0, 0, 0.1);
+  background-color: rgba(9, 9, 12, 0.25);
+  padding: 20px 24px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 3px 15px 8px rgba(0, 0, 0, 0.15);
 
-  display: inline-block;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   text-align: start;
+  line-height: 1.65;
 
-  > h1, h2, h3, h4 {
+  h1, h2, h3, h4 {
     text-shadow: $neon_shadow1;
     transition: 0.4s;
-    width: max-content;
+    width: fit-content;
+    max-width: 100%;
 
     &:hover {
       color: $neon_rgb_kit;
     }
   }
 
-  > h1 {
-    font-size: 36px;
-    margin: 20px;
+  h1 {
+    font-size: 30px;
+    margin: 22px 0 12px 0;
+
+    &:first-child {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 660px) {
+      font-size: 23px;
+    }
   }
 
-  > p {
-    color: white;
+  p {
+    color: #e5e7eb;
+    margin-bottom: 12px;
+  }
+
+  ul, ol {
+    margin: 8px 0 16px 0;
+    padding-left: 22px;
+    color: #cbd5e1;
+
+    li {
+      margin-bottom: 8px;
+    }
+  }
+
+  a {
+    color: $neon_rgb_kit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   * strong {
+    color: white;
     text-shadow: $neon_shadow1;
   }
 
-  > hr {
-    $margin: 25px;
+  hr {
+    $margin: 22px;
 
     width: 100%;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     margin-top: $margin;
     margin-bottom: $margin;
   }
