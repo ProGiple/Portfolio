@@ -150,58 +150,112 @@ export const achievements = [
     }
 ]
 
-function createProject(name, stacks, description) {
-    return { name: name, stacks: stacks, description: description };
+function createProject(name, stacks, description, links = {}, badge = null) {
+    return { name: name, stacks: stacks, description: description, links: links, badge: badge };
 }
 
 export const projects = {
+    sateisland: createProject(
+        "SateIsland",
+        [ Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git ],
+        [
+            "Modular Wayland Dynamic Island & desktop shell for Niri with Catmull-Rom GLSL audio spectrum, MPRIS controls, launcher, and Matugen theming."
+        ],
+        { github: "https://github.com/ProGiple/SateIsland" },
+        "Featured"
+    ),
+    audioflux: createProject(
+        "AudioFlux",
+        [ Stack.CPlusPlus, Stack.Qt, Stack.Linux, Stack.Git ],
+        [
+            "Real-time desktop audio-reactive music visualizer as a floating Wayland widget with Spotify, MPRIS, PulseAudio, and FFTW integration."
+        ],
+        { github: "https://github.com/ProGiple/AudioFlux" },
+        "Open Source"
+    ),
+    fluxflow: createProject(
+        "FluxFlow",
+        [ Stack.CPlusPlus, Stack.Qt, Stack.PostgreSQL, Stack.Redis, Stack.SQLite ],
+        [
+            "Cross-platform collaborative 2D infinite whiteboard desktop app (Miro-style) with real-time state sync and node linking."
+        ],
+        { github: "https://github.com/ProGiple/FluxFlow" },
+        "Featured"
+    ),
+    archcalculator: createProject(
+        "ArchCalculator CLI",
+        [ Stack.CSharp, Stack.DotNet, Stack.Linux, Stack.Git ],
+        [
+            "Cross-platform C# console calculator with extended math functions and number base conversion, compiled into a single-file NativeAOT Linux binary."
+        ],
+        {},
+        "CLI"
+    ),
     soundMint: createProject(
         "SoundMint",
         [ Stack.Java, Stack.Maven, Stack.CSS, Stack.Git ],
         [
-            "A Java application for playing tracks, sorting them into playlists, and managing them."
-        ]),
+            "A JavaFX desktop player for local audio tracks and playlists with XML/CSS animated UI."
+        ],
+        {},
+        "Desktop"
+    ),
     portfolio: createProject(
         "ProGiple's Portfolio",
-        [ Stack.HTML, Stack.CSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite ],
+        [ Stack.HTML, Stack.SCSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite ],
         [
-            "A React website with personal information, work experience, and projects."
-        ]),
+            "A React SPA portfolio with animations, project documentation, and GitHub stats widgets."
+        ],
+        { github: "https://github.com/ProGiple" },
+        "Web"
+    ),
     lunamoon_site: createProject(
         "LunaMoon-Site",
         [ Stack.HTML, Stack.CSS, Stack.JavaScript, Stack.WebStorm, Stack.React, Stack.Vite ],
         [
             "An auto-donation website for accepting payments, written using the React framework."
-        ]),
+        ],
+        {},
+        "Commercial"
+    ),
     adminSystem: createProject(
         "Telegram Admin System",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Spring ],
         [
-            "A convenient project team management system via a Telegram bot powered by Spring."
-        ]),
+            "A project team management system via a Telegram bot powered by Spring."
+        ],
+        {},
+        "Backend"
+    ),
     lunaspring: createProject(
         "LunaSpring",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.MySQL, Stack.SQL, Stack.Yaml ],
         [
-            "A convenient and easy-to-use library for working with Bukkit Minecraft"
-        ]),
+            "Multi-purpose library for server plugin development with utilities, helper classes, and annotation-based development."
+        ],
+        { modrinth: "https://modrinth.com/user/progiple" },
+        "Library"
+    ),
     sateevents: createProject(
         "SateEvents",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A very convenient and useful library for creating custom events on a Minecraft server."
-        ]),
+            "Modular server events and world activities engine for Paper/Purpur with configurable phases, loot tables, and bossbar tracking."
+        ],
+        { github: "https://github.com/ProGiple/SateEvents" },
+        "Open Source"
+    ),
     sateschematics: createProject(
         "SateSchematics",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A more convenient and flexible library for working with the new schematic format via YAML"
+            "A more convenient and flexible library for working with the new schematic format via YAML."
         ]),
     satemenus: createProject(
         "SateMenus",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A custom plugin for game menus on your Minecraft server with a convenient in-game editor."
+            "A custom plugin for game menus on a Minecraft server with a convenient in-game editor."
         ]),
     satesafesapi: createProject(
         "SateSafesAPI",
@@ -219,7 +273,7 @@ export const projects = {
         "SateShards",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
         [
-            "A custom plugin for a Minecraft server that adds armor and weapon upgrade shards to weapons, applied through the archer's table."
+            "A custom plugin for a Minecraft server that adds armor and weapon upgrade shards, applied through the smithing table."
         ]),
     saterino: createProject(
         "SateRINO",
@@ -231,13 +285,13 @@ export const projects = {
         "SatePlanet",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A plugin that adds the ability to create planets and add gravity and radiation to them."
+            "A plugin that adds the ability to create planets and configure gravity and radiation mechanics."
         ]),
     satechat: createProject(
         "SateChat",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A multifunctional chat plugin that allows you to fully manage your game chat."
+            "A multifunctional chat plugin that allows full management of game chat."
         ]),
     satewaips: createProject(
         "SateWaips",
@@ -249,18 +303,18 @@ export const projects = {
         "SateJewels",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml, Stack.SQL, Stack.MySQL ],
         [
-            "A plugin library for a Minecraft server for creating additional currency on a server that supports databases."
+            "A plugin library for creating additional server currency with database support."
         ]),
     dispersion: createProject(
         "Dispersion",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.SQL, Stack.MySQL ],
         [
-            "A mid-range library that provides basic database management capabilities through annotations, various scripts, and the creation and reading of custom files."
+            "A mid-range library that provides annotation-driven database management, scripting, and custom config file handling."
         ]),
     satepillars: createProject(
         "SatePillars",
         [ Stack.Java, Stack.Maven, Stack.Git, Stack.Yaml ],
         [
-            "A plugin for a minigame inside a Minecraft server where players spawn on pillars in the void and must win, receiving a random item every 5 seconds."
+            "A minigame plugin where players spawn on pillars in the void and receive a random item every 5 seconds."
         ]),
 }

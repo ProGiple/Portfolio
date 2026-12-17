@@ -1,1 +1,185 @@
 @use "@/variables.module.scss" as *;
+
+.projectPage {
+  width: 100%;
+  text-align: left;
+  padding: 10px 0 30px 0;
+  box-sizing: border-box;
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 50px 20px;
+  color: white;
+  font-size: 18px;
+}
+
+.topBar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.backButton {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5e7eb;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: rgba($neon_rgb_kit, 0.55);
+    color: white;
+    box-shadow: 0 0 10px rgba($neon_rgb_kit, 0.2);
+  }
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: 32px;
+  color: white;
+  text-shadow: $neon_shadow1;
+
+  @media (max-width: 660px) {
+    font-size: 24px;
+  }
+}
+
+.badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba($neon_rgb_kit, 0.16);
+  border: 1px solid rgba($neon_rgb_kit, 0.45);
+  color: white;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stackBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stackChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(10, 10, 14, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: #e5e7eb;
+
+  > img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+  }
+}
+
+.externalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.extLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba($neon_rgb_kit, 0.14);
+  border: 1px solid rgba($neon_rgb_kit, 0.5);
+  color: white;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: rgba($neon_rgb_kit, 0.26);
+    box-shadow: $neon_shadow1;
+    transform: translateY(-1px);
+  }
+}
+
+.information {
+  background-color: rgba(9, 9, 12, 0.28);
+  padding: 20px 24px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  line-height: 1.65;
+
+  h1, h2, h3, h4 {
+    color: white;
+    text-shadow: $neon_shadow1;
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+
+  h1:first-child,
+  h2:first-child {
+    margin-top: 0;
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  ul, ol {
+    margin: 8px 0 14px 0;
+    padding-left: 22px;
+
+    li {
+      margin-bottom: 6px;
+    }
+  }
+
+  a {
+    color: $neon_rgb_kit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  pre {
+    background: rgba(15, 16, 22, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+  }
+}

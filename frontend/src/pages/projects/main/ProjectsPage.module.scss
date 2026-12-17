@@ -198,6 +198,16 @@
         justify-content: center;
         align-items: center;
 
+        > .projectBadge {
+          font-size: 11px;
+          padding: 1px 7px;
+          margin-right: 6px;
+          border-radius: 999px;
+          background: rgba($neon_rgb_kit, 0.16);
+          border: 1px solid rgba($neon_rgb_kit, 0.45);
+          color: #f3f4f6;
+        }
+
         > .circle {
           border-radius: 50%;
           margin: 0 2px;
