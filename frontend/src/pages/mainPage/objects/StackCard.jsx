@@ -1,12 +1,21 @@
 import styles from '@pages/mainPage/MainPage.module.scss'
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 export default ({ stackCompound }) => {
     const { stack, startYear, level, inActiveLearning, isMain } = stackCompound;
     const [showExtras, setShowExtras] = useState(0);
+    const [imgFailed, setImgFailed] = useState(false);
 
     const timerRef = useRef(null);
+    const secondaryTimerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(timerRef.current);
+            clearTimeout(secondaryTimerRef.current);
+        };
+    }, []);
 
     const cardVariants = {
         hidden: { opacity: 0, y: 20 },
@@ -21,19 +30,24 @@ export default ({ stackCompound }) => {
 
     const handleHoverEvent = () => {
         clearTimeout(timerRef.current);
+        clearTimeout(secondaryTimerRef.current);
         timerRef.current = setTimeout(() => {
             setShowExtras(1);
 
-            timerRef.current = setTimeout(() => {
+            secondaryTimerRef.current = setTimeout(() => {
                 setShowExtras(2);
-            }, 600)
+            }, 600);
         }, 800);
     }
 
     const handleLeaveEvent = () => {
         clearTimeout(timerRef.current);
+        clearTimeout(secondaryTimerRef.current);
         setShowExtras(0);
     }
+
+    const variant = stack.svgVariant || 'original';
+    const iconUrl = `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${stack.svgPath}/${stack.svgPath}-${variant}.svg`;
 
     return (
         <motion.div variants={cardVariants} className={styles.cardWrapper}>
@@ -47,10 +61,20 @@ export default ({ stackCompound }) => {
                 </div>
                 
                 {stack.name}
-                <img
-                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${stack.svgPath}/${stack.svgPath}-original.svg`}
-                    alt={`${stack.name}`}
-                />
+                {!imgFailed && (
+                    <img
+                        src={iconUrl}
+                        alt={stack.name}
+                        onError={(e) => {
+                            if (variant === 'original' && !e.currentTarget.dataset.fallback) {
+                                e.currentTarget.dataset.fallback = '1';
+                                e.currentTarget.src = `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${stack.svgPath}/${stack.svgPath}-plain.svg`;
+                            } else {
+                                setImgFailed(true);
+                            }
+                        }}
+                    />
+                )}
             </div>
             <div className={`${styles.lineBox}`}>
                 <div className={`${styles.firstLine} ${styles.extraLine} ${showExtras >= 1 ? styles.visible : ''}`}>

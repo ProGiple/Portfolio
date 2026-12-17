@@ -1,9 +1,12 @@
+@use "@/variables.module.scss" as *;
+
 .notFoundContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 65vh;
+  padding: 40px 20px;
   color: #ffffff;
   text-align: center;
   overflow: hidden;
@@ -18,35 +21,57 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-size: clamp(8rem, 20vw, 15rem);
+  font-size: clamp(6rem, 16vw, 12rem);
   font-weight: 900;
   letter-spacing: -5px;
-  cursor: pointer;
+  cursor: default;
   user-select: none;
-  margin-bottom: 120px;
+  margin-bottom: 40px;
 }
 
 .digit {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .digitZero {
   display: inline-block;
   background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
   -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .title {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
   margin-bottom: 15px;
   font-weight: 700;
 }
 
 .description {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #94a3b8;
   max-width: 500px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   line-height: 1.6;
+}
+
+.homeButton {
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: 1px solid rgba($neon_rgb_kit, 0.55);
+  background: rgba($neon_rgb_kit, 0.14);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  &:hover {
+    background: rgba($neon_rgb_kit, 0.26);
+    box-shadow: $neon_shadow1;
+    transform: translateY(-2px);
+  }
 }

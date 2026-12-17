@@ -95,7 +95,7 @@ export default () => {
 
             <div
                 className={styles.projects}
-                key={selectedStack?.id || 'all'}
+                key={selectedStack?.name || 'all'}
             >
                 {filteredProjectIds.map((projectId) => {
                     const project = projects[projectId];

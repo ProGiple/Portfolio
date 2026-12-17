@@ -1,18 +1,19 @@
 import styles from "./ErrorPage.module.scss"
 import { motion } from 'framer-motion';
-import {useNavigate} from 'react-router-dom';
-import {getNowPageName} from "@data/static.jsx";
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export default () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const path = location.pathname;
     
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.3,
-                delayChildren: 0.2
+                staggerChildren: 0.25,
+                delayChildren: 0.15
             }
         }
     };
@@ -39,9 +40,7 @@ export default () => {
     };
 
     return (
-        
         <motion.div
-            onClick={() => navigate("/")}
             className={styles.notFoundContainer}
             variants={containerVariants}
             initial="hidden"
@@ -65,13 +64,21 @@ export default () => {
                 </motion.div>
     
                 <motion.h1 variants={itemVariants} className={styles.title}>
-                    Oops! The page '{getNowPageName()}' is not exists!
+                    Oops! The page '{path}' does not exist!
                 </motion.h1>
     
                 <motion.p variants={itemVariants} className={styles.description}>
                     It looks like this address leads to a non-existent project or page.
-                    Let's go to the main page!
+                    Let's head back to the main page!
                 </motion.p>
+
+                <motion.button
+                    variants={itemVariants}
+                    className={styles.homeButton}
+                    onClick={() => navigate("/")}
+                >
+                    Back to Home
+                </motion.button>
         </motion.div>
     );
 }

@@ -1,4 +1,4 @@
-import {useEffect, useState, useRef} from "react";
+import { useEffect, useState } from "react";
 
 export default ({
                       texts,
@@ -8,38 +8,41 @@ export default ({
                       textClass = "typewriter",
                       cursorClass = "cursor"
                   }) => {
-    const [displayText, setDisplayText] = useState(texts[0]);
+    const [displayText, setDisplayText] = useState(texts[0] || "");
     const [removeState, setRemoveState] = useState(true);
     const [nowTextIndex, setNowTextIndex] = useState(0);
 
     useEffect(() => {
+        if (!texts || texts.length === 0) return;
+
+        let timer;
         if (removeState) {
             if (displayText === "") {
-                let nextIndex = (nowTextIndex + 1) % texts.length;
+                const nextIndex = (nowTextIndex + 1) % texts.length;
                 setNowTextIndex(nextIndex);
-
                 setRemoveState(false);
                 return;
             }
 
-            setTimeout(() => {
-                setDisplayText(displayText.substr(0, displayText.length - 1));
+            timer = setTimeout(() => {
+                setDisplayText((prev) => prev.slice(0, -1));
             }, removeSpeed);
         }
         else {
-            let printedChars = displayText.length;
-            if (printedChars >= texts[nowTextIndex].length) {
-                setTimeout(() => {
+            const targetText = texts[nowTextIndex] || "";
+            if (displayText.length >= targetText.length) {
+                timer = setTimeout(() => {
                     setRemoveState(true);
                 }, preWaitTime);
-                return;
+            } else {
+                timer = setTimeout(() => {
+                    setDisplayText((prev) => prev + targetText.charAt(prev.length));
+                }, printSpeed);
             }
-
-            setTimeout(() => {
-                setDisplayText(displayText + texts[nowTextIndex].charAt(printedChars));
-            }, printSpeed);
         }
-    }, [texts, removeSpeed, printSpeed, nowTextIndex, removeState, displayText]);
+
+        return () => clearTimeout(timer);
+    }, [texts, removeSpeed, printSpeed, preWaitTime, nowTextIndex, removeState, displayText]);
 
     return (
         <div className={textClass}>
