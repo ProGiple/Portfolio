@@ -5,14 +5,19 @@ on:
     branches:
       - master
       - main
-    paths-ignore:
-      - "frontend/public/github-stats.json"
+    paths:
+      - ".github/workflows/update-stats.yml"
+      - "frontend/scripts/update-github-stats.mjs"
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-github-stats
+  cancel-in-progress: false
 
 jobs:
   update-stats:
@@ -38,5 +43,6 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add frontend/public/github-stats.json
             git commit -m "chore: update daily github stats snapshot"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
