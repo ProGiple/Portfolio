@@ -7,7 +7,8 @@ import { findStackEntryByName, findStackEntryById } from "@data/static.jsx";
 
 export default function ProjectsPage() {
     const sessionPath = "selected_stack";
-    const defaultFlag = "Not selected";
+    const defaultFlag = "All Technologies";
+    const [visibilityFilter, setVisibilityFilter] = useState("all");
 
     const useCountStacks = useMemo(() => {
         const map = new Map();
@@ -45,9 +46,13 @@ export default function ProjectsPage() {
     }, [useCountStacks, defaultFlag]);
 
     const [selectedStack, setSelectedStack] = useState(() => {
-        const stackId = sessionStorage.getItem(sessionPath);
-        if (stackId) {
-            return findStackEntryById(stackId)?.[1] || null;
+        try {
+            const stackId = sessionStorage.getItem(sessionPath);
+            if (stackId) {
+                return findStackEntryById(stackId)?.[1] || null;
+            }
+        } catch {
+            // ignore storage errors
         }
         return null;
     });
@@ -58,14 +63,21 @@ export default function ProjectsPage() {
         const project = projects[projectId];
         if (!project) return false;
 
+        if (visibilityFilter === "open" && project.closed) return false;
+        if (visibilityFilter === "closed" && !project.closed) return false;
+
         if (!selectedStack) return true;
 
         return project.stacks.some(stack => stack === selectedStack);
-    }, [selectedStack]);
+    }, [selectedStack, visibilityFilter]);
 
     const handleSwitch = useCallback((name) => {
         if (name === defaultFlag || !name) {
-            sessionStorage.removeItem(sessionPath);
+            try {
+                sessionStorage.removeItem(sessionPath);
+            } catch {
+                // ignore
+            }
             setSelectedStack(null);
             return;
         }
@@ -73,7 +85,11 @@ export default function ProjectsPage() {
         const stack = findStackEntryByName(name);
         if (stack) {
             setSelectedStack(stack[1]);
-            sessionStorage.setItem(sessionPath, stack[0]);
+            try {
+                sessionStorage.setItem(sessionPath, stack[0]);
+            } catch {
+                // ignore
+            }
         }
     }, [defaultFlag]);
 
@@ -83,18 +99,46 @@ export default function ProjectsPage() {
 
     return (
         <div className={styles.projectsBox}>
-            <nav>
+            <nav className={styles.controlsBar}>
                 <Dropdown
                     options={dropdownOptions}
                     styles={styles}
                     callback={handleSwitch}
                     defaultSelected={selectedStack ? selectedStack.name : null}
                 />
+
+                <div className={styles.filterPills}>
+                    <button
+                        type="button"
+                        onClick={() => setVisibilityFilter("all")}
+                        className={`${styles.filterPill} ${visibilityFilter === "all" ? styles.activePill : ""}`}
+                    >
+                        All
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setVisibilityFilter("open")}
+                        className={`${styles.filterPill} ${visibilityFilter === "open" ? styles.activePill : ""}`}
+                    >
+                        Open Source
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setVisibilityFilter("closed")}
+                        className={`${styles.filterPill} ${visibilityFilter === "closed" ? styles.activePill : ""}`}
+                    >
+                        Closed Source
+                    </button>
+                </div>
+
+                <span className={styles.countLabel}>
+                    {filteredProjectIds.length} projects
+                </span>
             </nav>
 
             <div
                 className={styles.projects}
-                key={selectedStack?.name || 'all'}
+                key={`${selectedStack?.name || 'all'}-${visibilityFilter}`}
             >
                 {filteredProjectIds.map((projectId) => {
                     const project = projects[projectId];
@@ -109,4 +153,4 @@ export default function ProjectsPage() {
             </div>
         </div>
     );
-};
+}

@@ -2,7 +2,7 @@
 
 .projectsBox {
   width: 100%;
-  padding: 20px 0;
+  padding: 16px 0 28px 0;
   color: white;
 
   display: flex;
@@ -10,30 +10,34 @@
   align-items: center;
   justify-content: center;
 
-  $env_width: 90%;
+  $env_width: 92%;
 
-  > nav {
-    margin: 0 0 16px 0;
+  > .controlsBar {
+    margin: 0 0 22px 0;
     width: $env_width;
 
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
+    gap: 12px;
 
     > .dropdown {
       position: relative;
-      width: 250px;
+      width: 240px;
       font-family: sans-serif;
     }
 
     .trigger {
       width: 100%;
+      padding: 6px 8px;
+      box-sizing: border-box;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
       color: white;
-      font-size: 16px;
+      font-size: 14.5px;
       cursor: pointer;
 
       display: flex;
@@ -57,14 +61,14 @@
       }
 
       > .arrow {
-        margin-right: 8px;
-        width: 25px;
+        margin-right: 4px;
+        width: 22px;
         transition: transform 0.25s ease;
         color: rgba(255, 255, 255, 0.6);
       }
 
       > span {
-        margin-left: 10px;
+        margin-left: 6px;
       }
     }
 
@@ -74,15 +78,15 @@
       width: 100%;
       right: 0;
 
-      background: #18181c;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
+      background: #14151c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
       padding: 6px;
       margin: 0;
       list-style: none;
       z-index: 100;
 
-      max-height: 150px;
+      max-height: 220px;
       overflow-y: auto;
       box-sizing: border-box;
 
@@ -95,16 +99,17 @@
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
-        border-color: rgba($neon_rgb_kit, 0.3);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border-color: rgba($neon_rgb_kit, 0.35);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
       }
 
       > .item {
-        padding: 10px 12px;
+        padding: 9px 12px;
         color: rgba(255, 255, 255, 0.8);
-        font-size: 15px;
+        font-size: 14px;
         border-radius: 6px;
         cursor: pointer;
+        text-align: left;
         transition: all 0.15s ease;
 
         &:hover {
@@ -114,12 +119,47 @@
         }
       }
     }
+
+    > .filterPills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      > .filterPill {
+        padding: 6px 13px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        color: #9ca3af;
+        font-size: 13px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: 0.2s ease;
+
+        &:hover {
+          color: white;
+          border-color: rgba($neon_rgb_kit, 0.4);
+        }
+
+        &.activePill {
+          color: white;
+          background: rgba($neon_rgb_kit, 0.16);
+          border-color: rgba($neon_rgb_kit, 0.55);
+          box-shadow: 0 0 10px rgba($neon_rgb_kit, 0.2);
+        }
+      }
+    }
+
+    > .countLabel {
+      font-size: 13px;
+      color: #9ca3af;
+    }
   }
 
   > .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
 
     width: $env_width;
 
@@ -127,125 +167,106 @@
       cursor: pointer;
       position: relative;
 
-      background-color: rgba(0, 0, 0, 0.3);
-      padding: 10px;
-      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(16, 17, 24, 0.72), rgba(10, 10, 14, 0.55));
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 
-      box-shadow: 0 0 10px inset rgba(24, 24, 24, 0.24), 0 0 15px inset rgba(0, 0, 0, 0.2);
-      transition: 0.25s ease-in-out;
-      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      box-sizing: border-box;
 
-      display: grid;
-      grid-template-areas:
-        "name name"
-        "description description"
-        "stacks navigation";
-
-      color: inherit;
-      text-decoration: none;
-
-      > .item {
+      > .cardHeader {
         display: flex;
-        flex-direction: row;
-        align-items: center;
-      }
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
 
-      > .name {
-        grid-area: name;
-        width: 100%;
-        text-shadow: $neon_shadow1;
-      }
-
-      > .description {
-        grid-area: description;
-        margin: 7px 0 10px 0;
-        color: rgb(148, 148, 154);
-        font-size: 16px;
-        text-align: start;
-      }
-
-      > .stackList {
-        grid-area: stacks;
-        justify-content: flex-start;
-
-        > img {
-          margin-right: 7px;
-          width: 16px;
-          height: 16px;
+        > .name {
+          margin: 0;
+          font-size: 17px;
+          font-weight: 600;
+          color: white;
+          text-shadow: $neon_shadow1;
+          line-height: 1.3;
         }
-      }
 
-      > .relocateButton {
-        grid-area: navigation;
-        justify-content: flex-end;
-
-        > img {
-          transition: 0.3s;
-          width: 30px;
-        }
-      }
-
-      > .notifiers {
-        height: 20px;
-
-        position: absolute;
-        right: 2%;
-        top: 5%;
-        z-index: 10;
-
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-
-        > .projectBadge {
-          font-size: 11px;
-          padding: 1px 7px;
-          margin-right: 6px;
+        > .statusPill {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 2px 9px;
           border-radius: 999px;
-          background: rgba($neon_rgb_kit, 0.16);
-          border: 1px solid rgba($neon_rgb_kit, 0.45);
+          font-size: 11px;
+          white-space: nowrap;
+          flex-shrink: 0;
+          background: rgba($neon_rgb_kit, 0.14);
+          border: 1px solid rgba($neon_rgb_kit, 0.42);
           color: #f3f4f6;
         }
 
-        > .circle {
-          border-radius: 50%;
-          margin: 0 2px;
+        > .closedPill {
+          background: rgba(245, 158, 11, 0.12);
+          border-color: rgba(245, 158, 11, 0.4);
+          color: #fcd34d;
+        }
+      }
 
-          width: 8px;
-          height: 8px;
-          background-color: white;
+      > .description {
+        margin: 0;
+        color: #9ca3af;
+        font-size: 13.5px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      > .cardFooter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+
+        > .stackList {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+
+          > img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            opacity: 0.9;
+          }
+        }
+
+        > .relocateButton {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #9ca3af;
+          transition: transform 0.22s ease, color 0.22s ease;
         }
       }
 
       &:hover {
-        scale: 1.05;
-        border: 1px solid rgba($neon_rgb_kit, 0.5);
-        box-shadow: 0 0 10px inset rgba($neon_rgb_kit, 0.2), 0 0 15px inset rgba(0, 0, 0, 0), 0 0 10px rgba($neon_rgb_kit, 0.3);
+        transform: translateY(-4px);
+        border-color: rgba($neon_rgb_kit, 0.55);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba($neon_rgb_kit, 0.18);
 
-        > .relocateButton img {
-          rotate: 90deg;
+        > .cardFooter > .relocateButton {
+          color: $neon_rgb_kit;
+          transform: translate(2px, -2px);
         }
       }
-
-      @media (max-width: 660px) {
-        & {
-          max-width: 100%;
-        }
-      }
-    }
-
-    @media (max-width: 460px) {
-      & {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-
-          > .project {
-            width: 100%;
-          }
-        }
     }
   }
 }

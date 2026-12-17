@@ -4,7 +4,7 @@ import { projects } from "@data/data.js";
 import { useEffect, useState } from "react";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Lock } from "lucide-react";
 
 const projectMarkdownFiles = import.meta.glob('@assets/projects/*.md', {
     query: '?raw',
@@ -73,7 +73,14 @@ export default function ProjectPage() {
 
                             <div className={styles.titleRow}>
                                 <h1 className={styles.projectTitle}>{project.name}</h1>
-                                {project.badge && <span className={styles.badge}>{project.badge}</span>}
+                                {project.closed ? (
+                                    <span className={`${styles.badge} ${styles.closedBadge}`}>
+                                        <Lock size={12} />
+                                        <span>Closed Source</span>
+                                    </span>
+                                ) : project.badge ? (
+                                    <span className={styles.badge}>{project.badge}</span>
+                                ) : null}
                             </div>
 
                             <div className={styles.metaRow}>
