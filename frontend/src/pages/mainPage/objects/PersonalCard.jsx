@@ -2,17 +2,26 @@ import styles from '@pages/mainPage/MainPage.module.scss'
 import { profile } from "@data/data.js";
 import TypeWriter from "@utils/TypeWriter.jsx";
 import SocialLink from "@pages/mainPage/objects/SocialLink.jsx";
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default () => {
     const [profileLogoIndex, setProfileLogoIndex] = useState(() => {
-        const savedData = sessionStorage.getItem("profile_logo_index");
-        return savedData ? JSON.parse(savedData) : 0;
+        try {
+            const savedData = sessionStorage.getItem("profile_logo_index");
+            const parsed = savedData !== null ? JSON.parse(savedData) : 0;
+            return Number.isInteger(parsed) && parsed >= 0 && parsed < profile.logos.length ? parsed : 0;
+        } catch {
+            return 0;
+        }
     });
 
     useEffect(() => {
-        sessionStorage.setItem("profile_logo_index", profileLogoIndex);
+        try {
+            sessionStorage.setItem("profile_logo_index", JSON.stringify(profileLogoIndex));
+        } catch {
+            // ignore storage errors
+        }
     }, [profileLogoIndex]);
 
     const handleLogoClickEvent = () => {
@@ -27,7 +36,7 @@ export default () => {
                     <motion.div className={styles.nameCardItem} drag dragConstraints={{ left: -35, right: 35, top: -35, bottom: 35 }} >
                         <img
                             className={styles.profileImage}
-                            src={`profile_logos/${profile.logos[profileLogoIndex]}`}
+                            src={`/profile_logos/${profile.logos[profileLogoIndex]}`}
                             alt="profile image"
                             draggable={false}
                             onClick={() => handleLogoClickEvent()}

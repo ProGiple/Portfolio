@@ -1,18 +1,22 @@
-import { SocialType } from "@data/static.jsx";
-
-export default ({link, styleClass}) => {
+export default ({ link, styleClass }) => {
     const { type, url } = link;
-
-    const redirect = () => {
-        window.location.href = url;
-    }
+    const isExternal = url.startsWith("http://") || url.startsWith("https://");
+    const IconComponent = type.icon;
 
     return (
-        <div onClick={() => redirect()} style={{
-            backgroundColor: `${type.color}`,
-            boxShadow: `0 0 10px ${type.color}`,
-        }} className={styleClass}>
-            <img src={type.logoPath}  alt="social link logo" />
-        </div>
+        <a
+            href={url}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            aria-label={type.name}
+            title={type.name}
+            className={styleClass}
+        >
+            {IconComponent ? (
+                <IconComponent size={26} className="social-lucide-icon" />
+            ) : (
+                <img src={type.logoPath} alt={`${type.name} logo`} />
+            )}
+        </a>
     )
 }

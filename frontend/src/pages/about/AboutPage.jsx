@@ -1,18 +1,15 @@
 import { marked } from "marked";
+import DOMPurify from "dompurify";
 import aboutDescription from '@assets/about.md?raw'
-import {useEffect, useState} from "react";
+import { useMemo } from "react";
 import styles from './AboutPage.module.scss';
 
 export default () => {
-    const [renderedAboutInformation, setRenderedAboutInformation] = useState('');
-
-    useEffect(() => {
-        setRenderedAboutInformation(marked.parse(aboutDescription));
-    })
+    const renderedAboutInformation = useMemo(() => {
+        return DOMPurify.sanitize(marked.parse(aboutDescription));
+    }, []);
 
     return (
-        <>
-            <div className={styles.about_me_box} dangerouslySetInnerHTML={{ __html: renderedAboutInformation }} />
-        </>
+        <div className={styles.about_me_box} dangerouslySetInnerHTML={{ __html: renderedAboutInformation }} />
     )
 }

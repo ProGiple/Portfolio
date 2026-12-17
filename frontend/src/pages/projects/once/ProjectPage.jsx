@@ -1,42 +1,69 @@
 import styles from './ProjectPage.module.scss'
-import {useParams} from "react-router-dom";
-import {projects} from "@data/data.js";
-import {useEffect, useState} from "react";
-import {marked} from "marked";
+import { useParams, useNavigate } from "react-router-dom";
+import { projects } from "@data/data.js";
+import { useEffect, useState } from "react";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
+
+const projectMarkdownFiles = import.meta.glob('@assets/projects/*.md', {
+    query: '?raw',
+    import: 'default'
+});
 
 export default () => {
     const { projectId } = useParams();
-    const project = projects[projectId];
+    const navigate = useNavigate();
+    const isValidProject = Boolean(projectId && Object.hasOwn(projects, projectId));
+    const project = isValidProject ? projects[projectId] : null;
     const [renderedInformation, setRenderedInformation] = useState('');
 
     useEffect(() => {
+        if (!isValidProject) {
+            setRenderedInformation('');
+            return;
+        }
+
+        let cancelled = false;
+        const matchedPath = Object.keys(projectMarkdownFiles).find((path) =>
+            path.endsWith(`/${projectId}.md`)
+        );
+
         const loadMarkdown = async () => {
+            if (!matchedPath) {
+                return '<p>Project documentation is not available yet.</p>';
+            }
             try {
-                const module = await import(`/src/assets/projects/${projectId}.md?raw`);
-                const markdown = module.default;
-                return await marked.parse(markdown);
+                const markdown = await projectMarkdownFiles[matchedPath]();
+                return DOMPurify.sanitize(marked.parse(markdown));
             } catch (error) {
-                console.error('Ошибка загрузки markdown:', error);
-                return '<p>Failed to load project description</p>';
+                console.error('Failed to load project markdown:', error);
+                return '<p>Failed to load project description.</p>';
             }
         };
 
-        if (projectId) {
-            loadMarkdown().then(v => setRenderedInformation(v));
-        }
-    }, [projectId]);
+        loadMarkdown().then((html) => {
+            if (!cancelled) {
+                setRenderedInformation(html);
+            }
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [projectId, isValidProject]);
 
     return (
-        <div>
+        <div className={styles.projectPage}>
             {
                 !project ? (
-                    <span>
-                        Страница с проектом не была найдена!
-                    </span>
+                    <div className={styles.notFound}>
+                        <span>Project not found!</span>
+                        <button className={styles.backButton} onClick={() => navigate("/projects")}>
+                            Back to Projects
+                        </button>
+                    </div>
                 ) : (
-                    <>
-                        <div className={styles.information} dangerouslySetInnerHTML={{ __html: renderedInformation }} />
-                    </>
+                    <div className={styles.information} dangerouslySetInnerHTML={{ __html: renderedInformation }} />
                 )
             }
         </div>
