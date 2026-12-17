@@ -2,7 +2,7 @@ import styles from "./ErrorPage.module.scss"
 import { motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-export default () => {
+export default function ErrorPage() {
     const navigate = useNavigate();
     const location = useLocation();
     const path = location.pathname;

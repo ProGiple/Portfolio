@@ -11,7 +11,7 @@ const projectMarkdownFiles = import.meta.glob('@assets/projects/*.md', {
     import: 'default'
 });
 
-export default () => {
+export default function ProjectPage() {
     const { projectId } = useParams();
     const navigate = useNavigate();
     const isValidProject = Boolean(projectId && Object.hasOwn(projects, projectId));
@@ -20,7 +20,6 @@ export default () => {
 
     useEffect(() => {
         if (!isValidProject) {
-            setRenderedInformation('');
             return;
         }
 

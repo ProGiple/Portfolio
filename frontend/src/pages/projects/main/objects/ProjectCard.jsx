@@ -2,7 +2,7 @@ import styles from "../ProjectsPage.module.scss";
 import nav_arrow_img from "/nav_arrow.svg";
 import { useNavigate } from 'react-router-dom';
 
-export default ({ id, project }) => {
+export default function ProjectCard({ id, project }) {
     const { name, stacks, description, badge } = project;
     const circleCount = 3;
     const navigator = useNavigate();

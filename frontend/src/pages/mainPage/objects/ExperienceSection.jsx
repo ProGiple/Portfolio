@@ -2,7 +2,7 @@ import styles from '@pages/mainPage/MainPage.module.scss';
 import { achievements, experience } from "@data/data.js";
 import { Award, Briefcase } from "lucide-react";
 
-export default () => {
+export default function ExperienceSection() {
     return (
         <section className={styles.experienceSection}>
             <div className={styles.sectionHeader}>

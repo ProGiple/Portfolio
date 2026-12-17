@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from "react";
 import nav_arrow_img from "/dropdown_arrow.svg";
 
-export default ({options, styles, callback, defaultSelected = undefined}) => {
+export default function Dropdown({options, styles, callback, defaultSelected = undefined}) {
     const [isOpen, setIsOpen] = useState(false);
     const [selected, setSelected] = useState(() => defaultSelected ? defaultSelected : options[0]);
     const dropdownRef = useRef(null);

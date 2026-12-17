@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 
-export default ({
+export default function TypeWriter({
                       texts,
                       printSpeed = 100,
                       removeSpeed = 100,
                       preWaitTime = 0,
                       textClass = "typewriter",
                       cursorClass = "cursor"
-                  }) => {
+                  }) {
     const [displayText, setDisplayText] = useState(texts[0] || "");
     const [removeState, setRemoveState] = useState(true);
     const [nowTextIndex, setNowTextIndex] = useState(0);
@@ -18,15 +18,16 @@ export default ({
         let timer;
         if (removeState) {
             if (displayText === "") {
-                const nextIndex = (nowTextIndex + 1) % texts.length;
-                setNowTextIndex(nextIndex);
-                setRemoveState(false);
-                return;
+                timer = setTimeout(() => {
+                    const nextIndex = (nowTextIndex + 1) % texts.length;
+                    setNowTextIndex(nextIndex);
+                    setRemoveState(false);
+                }, removeSpeed);
+            } else {
+                timer = setTimeout(() => {
+                    setDisplayText((prev) => prev.slice(0, -1));
+                }, removeSpeed);
             }
-
-            timer = setTimeout(() => {
-                setDisplayText((prev) => prev.slice(0, -1));
-            }, removeSpeed);
         }
         else {
             const targetText = texts[nowTextIndex] || "";

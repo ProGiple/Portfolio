@@ -4,7 +4,7 @@ import StackCard from "@pages/mainPage/objects/StackCard.jsx";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
-export default () => {
+export default function MyStacksBox() {
     const [containerAnimated] = useState(() => {
         try {
             const value = sessionStorage.getItem("stack_container_is_animated");

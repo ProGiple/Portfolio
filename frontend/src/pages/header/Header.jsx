@@ -2,7 +2,7 @@ import styles from "./Header.module.scss";
 import { pageSettings } from "@data/static.jsx";
 import { useLocation, useNavigate } from "react-router-dom";
 
-export default () => {
+export default function Header() {
     const navigate = useNavigate();
     const location = useLocation();
     const segment = location.pathname.split("/").filter(Boolean)[0] || "main";

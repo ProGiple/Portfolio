@@ -1,4 +1,4 @@
-export default ({ link, styleClass }) => {
+export default function SocialLink({ link, styleClass }) {
     const { type, url } = link;
     const isExternal = url.startsWith("http://") || url.startsWith("https://");
     const IconComponent = type.icon;

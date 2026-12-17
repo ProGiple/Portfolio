@@ -10,25 +10,21 @@ import ProjectsPage from "@pages/projects/main/ProjectsPage.jsx";
 import ProjectPage from "@pages/projects/once/ProjectPage.jsx";
 import ErrorPage from "@pages/errorPage/ErrorPage.jsx";
 
-function RootLayout() {
-    return (
-        <>
-            <header>
-                <div className="container" id="header">
-                    <Header />
-                </div>
-            </header>
-            <main className="container" id="root">
-                <Outlet />
-            </main>
-        </>
-    )
-}
-
 const main_router = createBrowserRouter([
     {
         path: "/",
-        element: <RootLayout />,
+        element: (
+            <>
+                <header>
+                    <div className="container" id="header">
+                        <Header />
+                    </div>
+                </header>
+                <main className="container" id="root">
+                    <Outlet />
+                </main>
+            </>
+        ),
         errorElement: <ErrorPage />,
         children: [
             {

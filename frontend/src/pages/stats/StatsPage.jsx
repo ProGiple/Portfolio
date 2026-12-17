@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 import styles from "./StatsPage.module.scss";
 
@@ -9,7 +9,7 @@ const metrics = [
     { value: "ICPC '26", label: "Quarterfinalist (Java)" },
 ];
 
-export default () => {
+export default function StatsPage() {
     const [hiddenWidgets, setHiddenWidgets] = useState({});
 
     const customTheme = {

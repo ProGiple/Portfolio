@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, Download, MapPin } from "lucide-react";
 
-export default () => {
+export default function PersonalCard() {
     const [copied, setCopied] = useState(false);
     const [profileLogoIndex, setProfileLogoIndex] = useState(() => {
         try {

@@ -2,7 +2,7 @@ import styles from '@pages/mainPage/MainPage.module.scss'
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
-export default ({ stackCompound }) => {
+export default function StackCard({ stackCompound }) {
     const { stack, startYear, level, inActiveLearning, isMain } = stackCompound;
     const [showExtras, setShowExtras] = useState(0);
     const [imgFailed, setImgFailed] = useState(false);

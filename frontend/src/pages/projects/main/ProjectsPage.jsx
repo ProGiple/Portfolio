@@ -1,12 +1,11 @@
 import styles from './ProjectsPage.module.scss'
 import { useState, useMemo, useCallback } from "react";
-import { motion } from "framer-motion";
 import { projects } from "@data/data.js";
 import ProjectCard from "@pages/projects/main/objects/ProjectCard.jsx";
 import Dropdown from "@utils/Dropdown.jsx";
-import { findStackEntryByName, findStackEntryById, Stack } from "@data/static.jsx";
+import { findStackEntryByName, findStackEntryById } from "@data/static.jsx";
 
-export default () => {
+export default function ProjectsPage() {
     const sessionPath = "selected_stack";
     const defaultFlag = "Not selected";
 
