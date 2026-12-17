@@ -104,69 +104,6 @@
   justify-content: center;
 }
 
-.hexScene {
-  width: 160px;
-  height: 160px;
-  perspective: 900px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hexPrism {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  transform-style: preserve-3d;
-  animation: spinHex3D 2.1s linear infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hexCap {
-  position: absolute;
-  width: 116px;
-  height: 100px;
-  background: rgba($neon_rgb_kit, 0.12);
-  border: 2px solid $neon_rgb_kit;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  box-shadow: 0 0 18px rgba($neon_rgb_kit, 0.55);
-}
-
-.capFront {
-  transform: translateZ(26px);
-}
-
-.capBack {
-  transform: rotateY(180deg) translateZ(26px);
-}
-
-.hexSide {
-  position: absolute;
-  width: 58px;
-  height: 52px;
-  background: rgba($neon_rgb_kit, 0.18);
-  border: 1.5px solid rgba($neon_rgb_kit, 0.85);
-  box-shadow: 0 0 14px rgba($neon_rgb_kit, 0.4);
-}
-
-.side0 { transform: rotateX(90deg) rotateY(0deg) translateZ(50px); }
-.side1 { transform: rotateX(90deg) rotateY(60deg) translateZ(50px); }
-.side2 { transform: rotateX(90deg) rotateY(120deg) translateZ(50px); }
-.side3 { transform: rotateX(90deg) rotateY(180deg) translateZ(50px); }
-.side4 { transform: rotateX(90deg) rotateY(240deg) translateZ(50px); }
-.side5 { transform: rotateX(90deg) rotateY(300deg) translateZ(50px); }
-
-.hexCore {
-  font-family: var(--heading);
-  font-size: 32px;
-  font-weight: 700;
-  color: white;
-  text-shadow: $neon_shadow1;
-  transform: translateZ(28px);
-}
-
 .skipHint {
   align-self: center;
   margin-top: 12px;
@@ -181,17 +118,5 @@
   }
   50% {
     opacity: 0;
-  }
-}
-
-@keyframes spinHex3D {
-  0% {
-    transform: rotateX(22deg) rotateY(0deg) rotateZ(0deg);
-  }
-  50% {
-    transform: rotateX(34deg) rotateY(180deg) rotateZ(15deg);
-  }
-  100% {
-    transform: rotateX(22deg) rotateY(360deg) rotateZ(0deg);
   }
 }

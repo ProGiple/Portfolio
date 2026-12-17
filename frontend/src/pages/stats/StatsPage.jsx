@@ -3,8 +3,8 @@ import { GitHubCalendar } from 'react-github-calendar';
 import { ExternalLink, GitFork, Star } from 'lucide-react';
 import styles from "./StatsPage.module.scss";
 
-const CACHE_KEY = "github_stats_cache_v1";
-const CACHE_TTL_MS = 10 * 60 * 1000;
+const CACHE_KEY = "github_stats_daily_v2";
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 const careerMetrics = [
     { value: "3+ Years", label: "Commercial & Project Experience" },
@@ -27,9 +27,36 @@ const langColors = {
     Kotlin: "#A97BFF",
 };
 
+function readLocalCache() {
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.user && parsed.repos && Date.now() - parsed.cachedAt < CACHE_TTL_MS) {
+            return parsed;
+        }
+    } catch {
+        // ignore storage errors
+    }
+    return null;
+}
+
+function writeLocalCache(payload) {
+    try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+            cachedAt: Date.now(),
+            updatedAt: payload.updatedAt || new Date().toISOString(),
+            user: payload.user,
+            repos: payload.repos
+        }));
+    } catch {
+        // ignore storage errors
+    }
+}
+
 export default function StatsPage() {
-    const [githubData, setGithubData] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [githubData, setGithubData] = useState(() => readLocalCache());
+    const [loading, setLoading] = useState(() => !readLocalCache());
     const [error, setError] = useState(null);
 
     const customTheme = {
@@ -39,52 +66,64 @@ export default function StatsPage() {
 
     useEffect(() => {
         let cancelled = false;
+        const existing = readLocalCache();
+        if (existing) {
+            return;
+        }
+
+        const refreshFromGitHub = async () => {
+            const [userRes, reposRes] = await Promise.all([
+                fetch("https://api.github.com/users/ProGiple"),
+                fetch("https://api.github.com/users/ProGiple/repos?per_page=100&sort=updated")
+            ]);
+
+            if (!userRes.ok || !reposRes.ok) {
+                throw new Error(`GitHub API error (${userRes.status}/${reposRes.status})`);
+            }
+
+            const [user, repos] = await Promise.all([userRes.json(), reposRes.json()]);
+            return {
+                updatedAt: new Date().toISOString(),
+                user,
+                repos
+            };
+        };
 
         const loadStats = async () => {
+            let snapshotLoaded = false;
+
             try {
-                const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-                if (cachedRaw) {
-                    const cached = JSON.parse(cachedRaw);
-                    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS && cached.user && cached.repos) {
+                const snapRes = await fetch("/github-stats.json");
+                if (snapRes.ok) {
+                    const snapshot = await snapRes.json();
+                    if (snapshot && snapshot.user && snapshot.repos) {
+                        snapshotLoaded = true;
                         if (!cancelled) {
-                            setGithubData({ user: cached.user, repos: cached.repos });
+                            setGithubData(snapshot);
+                            setError(null);
                             setLoading(false);
                         }
-                        return;
+                        writeLocalCache(snapshot);
+
+                        const ageMs = snapshot.updatedAt ? Date.now() - new Date(snapshot.updatedAt).getTime() : CACHE_TTL_MS;
+                        if (ageMs < CACHE_TTL_MS) {
+                            return;
+                        }
                     }
                 }
             } catch {
-                // ignore cache read errors
+                // fallback to direct GitHub API
             }
 
             try {
-                const [userRes, reposRes] = await Promise.all([
-                    fetch("https://api.github.com/users/ProGiple"),
-                    fetch("https://api.github.com/users/ProGiple/repos?per_page=100&sort=updated")
-                ]);
-
-                if (!userRes.ok || !reposRes.ok) {
-                    throw new Error(`GitHub API error (${userRes.status}/${reposRes.status})`);
-                }
-
-                const [user, repos] = await Promise.all([userRes.json(), reposRes.json()]);
-
-                try {
-                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-                        timestamp: Date.now(),
-                        user,
-                        repos
-                    }));
-                } catch {
-                    // ignore cache write errors
-                }
-
+                const fresh = await refreshFromGitHub();
+                writeLocalCache(fresh);
                 if (!cancelled) {
-                    setGithubData({ user, repos });
+                    setGithubData(fresh);
                     setError(null);
                 }
             } catch (err) {
-                if (!cancelled) {
+                if (!cancelled && !snapshotLoaded) {
                     setError(err.message || "Failed to load GitHub data");
                 }
             } finally {
@@ -102,7 +141,7 @@ export default function StatsPage() {
 
     const analytics = useMemo(() => {
         if (!githubData) return null;
-        const { user, repos } = githubData;
+        const { user, repos, updatedAt } = githubData;
         const ownRepos = repos.filter((r) => !r.fork);
         const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
         const totalForks = ownRepos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
@@ -135,6 +174,7 @@ export default function StatsPage() {
             totalStars,
             totalForks,
             activeSince,
+            updatedAt,
             topLanguages,
             recentRepos
         };
@@ -166,10 +206,22 @@ export default function StatsPage() {
             </div>
 
             <div className={styles.analytics_section}>
-                <h3>Live GitHub Analytics</h3>
+                <div className={styles.analytics_header}>
+                    <h3>Live GitHub Analytics</h3>
+                    {analytics?.updatedAt && (
+                        <span className={styles.updated_label}>
+                            Cached daily · Updated{" "}
+                            {new Date(analytics.updatedAt).toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric"
+                            })}
+                        </span>
+                    )}
+                </div>
 
                 {loading && (
-                    <div className={styles.status_note}>Loading live data from GitHub API...</div>
+                    <div className={styles.status_note}>Loading live data from GitHub...</div>
                 )}
 
                 {!loading && error && (

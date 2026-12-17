@@ -105,10 +105,23 @@
   width: 100%;
   box-sizing: border-box;
 
-  > h3 {
-    margin: 0;
-    color: white;
-    text-shadow: $neon_shadow1;
+  .analytics_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    > h3 {
+      margin: 0;
+      color: white;
+      text-shadow: $neon_shadow1;
+    }
+
+    > .updated_label {
+      font-size: 12px;
+      color: #9ca3af;
+    }
   }
 }
 

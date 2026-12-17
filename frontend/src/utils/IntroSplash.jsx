@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { myStacks, projects } from "@data/data.js";
+import Rhombicuboctahedron3D from "@utils/Rhombicuboctahedron3D.jsx";
 import styles from "./IntroSplash.module.scss";
 
 const LOGIN_CMD = "sudo systemctl isolate portfolio.target --auth=gpg-key --mount=/home/progiple/portfolio";
@@ -161,16 +162,7 @@ export default function IntroSplash() {
                                 exit={{ opacity: 0, scale: 1.18 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
                             >
-                                <div className={styles.hexScene}>
-                                    <div className={styles.hexPrism}>
-                                        <div className={`${styles.hexCap} ${styles.capFront}`} />
-                                        <div className={`${styles.hexCap} ${styles.capBack}`} />
-                                        {[0, 1, 2, 3, 4, 5].map((side) => (
-                                            <div key={side} className={`${styles.hexSide} ${styles[`side${side}`]}`} />
-                                        ))}
-                                        <div className={styles.hexCore}>P</div>
-                                    </div>
-                                </div>
+                                <Rhombicuboctahedron3D size={230} />
                             </motion.div>
                         )}
                     </AnimatePresence>
