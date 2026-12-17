@@ -81,7 +81,7 @@ export default function IntroSplash() {
 
         const hexStart = cmdDoneAt + 75 * 12 + 170 * (ttyLines.length - 11) + 420;
         timers.push(setTimeout(() => setPhase("hex"), hexStart));
-        timers.push(setTimeout(() => dismiss(), hexStart + 2100));
+        timers.push(setTimeout(() => dismiss(), hexStart + 4200));
 
         const onKeyDown = (e) => {
             if (e.key === "Escape") {
@@ -162,7 +162,7 @@ export default function IntroSplash() {
                                 exit={{ opacity: 0, scale: 1.18 }}
                                 transition={{ duration: 0.35, ease: "easeOut" }}
                             >
-                                <Rhombicuboctahedron3D size={230} />
+                                <Rhombicuboctahedron3D size={230} stepMs={525} />
                             </motion.div>
                         )}
                     </AnimatePresence>

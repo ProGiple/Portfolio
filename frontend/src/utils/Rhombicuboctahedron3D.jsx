@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const B = 1 + Math.SQRT2;
+const NICK_LETTERS = ["P", "R", "O", "G", "I", "P", "L", "E"];
 
 function buildRhombicuboctahedron() {
     const verts = [];
@@ -79,39 +80,52 @@ function buildRhombicuboctahedron() {
     return { verts, faces };
 }
 
-function buildVolumetricP() {
-    // Polygons forming a bold "P" in 2D (x, y), extruded along z
-    const stem = [
-        [-0.52, -0.78],
-        [-0.24, -0.78],
-        [-0.24, 0.78],
-        [-0.52, 0.78],
-    ];
-    const topBar = [
-        [-0.24, 0.50],
-        [0.32, 0.50],
-        [0.52, 0.62],
-        [0.32, 0.78],
-        [-0.24, 0.78],
-    ];
-    const rightLoop = [
-        [0.28, 0.04],
-        [0.54, 0.16],
-        [0.54, 0.56],
-        [0.32, 0.72],
-        [0.24, 0.52],
-        [0.28, 0.44],
-        [0.28, 0.24],
-    ];
-    const midBar = [
-        [-0.24, -0.02],
-        [0.34, -0.02],
-        [0.48, 0.12],
-        [0.28, 0.24],
-        [-0.24, 0.24],
-    ];
+const LETTER_SHAPES = {
+    P: [
+        [[-0.52, -0.78], [-0.24, -0.78], [-0.24, 0.78], [-0.52, 0.78]],
+        [[-0.24, 0.50], [0.32, 0.50], [0.52, 0.62], [0.32, 0.78], [-0.24, 0.78]],
+        [[0.28, 0.04], [0.54, 0.16], [0.54, 0.56], [0.32, 0.72], [0.24, 0.52], [0.28, 0.44], [0.28, 0.24]],
+        [[-0.24, -0.02], [0.34, -0.02], [0.48, 0.12], [0.28, 0.24], [-0.24, 0.24]],
+    ],
+    R: [
+        [[-0.52, -0.78], [-0.24, -0.78], [-0.24, 0.78], [-0.52, 0.78]],
+        [[-0.24, 0.50], [0.32, 0.50], [0.52, 0.62], [0.32, 0.78], [-0.24, 0.78]],
+        [[0.28, 0.04], [0.54, 0.16], [0.54, 0.56], [0.32, 0.72], [0.24, 0.52], [0.28, 0.44], [0.28, 0.24]],
+        [[-0.24, -0.02], [0.34, -0.02], [0.48, 0.12], [0.28, 0.24], [-0.24, 0.24]],
+        [[0.02, -0.02], [0.28, -0.02], [0.56, -0.78], [0.26, -0.78]],
+    ],
+    O: [
+        [[-0.56, -0.58], [-0.28, -0.58], [-0.28, 0.58], [-0.56, 0.58]],
+        [[0.28, -0.58], [0.56, -0.58], [0.56, 0.58], [0.28, 0.58]],
+        [[-0.40, 0.52], [0.40, 0.52], [0.56, 0.62], [0.36, 0.78], [-0.36, 0.78], [-0.56, 0.62]],
+        [[-0.40, -0.78], [0.36, -0.78], [0.56, -0.62], [0.40, -0.52], [-0.40, -0.52], [-0.56, -0.62]],
+    ],
+    G: [
+        [[-0.56, -0.58], [-0.28, -0.58], [-0.28, 0.58], [-0.56, 0.58]],
+        [[-0.40, 0.52], [0.42, 0.52], [0.54, 0.64], [0.36, 0.78], [-0.36, 0.78], [-0.56, 0.62]],
+        [[-0.40, -0.78], [0.36, -0.78], [0.56, -0.62], [0.40, -0.52], [-0.40, -0.52], [-0.56, -0.62]],
+        [[0.28, -0.60], [0.56, -0.60], [0.56, 0.08], [0.28, 0.08]],
+        [[0.00, -0.14], [0.56, -0.14], [0.56, 0.12], [0.00, 0.12]],
+    ],
+    I: [
+        [[-0.15, -0.78], [0.15, -0.78], [0.15, 0.78], [-0.15, 0.78]],
+        [[-0.44, 0.52], [0.44, 0.52], [0.44, 0.78], [-0.44, 0.78]],
+        [[-0.44, -0.78], [0.44, -0.78], [0.44, -0.52], [-0.44, -0.52]],
+    ],
+    L: [
+        [[-0.48, -0.78], [-0.20, -0.78], [-0.20, 0.78], [-0.48, 0.78]],
+        [[-0.48, -0.78], [0.50, -0.78], [0.50, -0.50], [-0.48, -0.50]],
+    ],
+    E: [
+        [[-0.50, -0.78], [-0.22, -0.78], [-0.22, 0.78], [-0.50, 0.78]],
+        [[-0.22, 0.50], [0.50, 0.50], [0.50, 0.78], [-0.22, 0.78]],
+        [[-0.22, -0.13], [0.36, -0.13], [0.36, 0.13], [-0.22, 0.13]],
+        [[-0.22, -0.78], [0.50, -0.78], [0.50, -0.50], [-0.22, -0.50]],
+    ],
+};
 
-    const parts2D = [stem, topBar, rightLoop, midBar];
+function buildVolumetricLetter(char) {
+    const parts2D = LETTER_SHAPES[char] || LETTER_SHAPES.P;
     const zSteps = 13;
     const zMin = -0.26;
     const zMax = 0.26;
@@ -132,22 +146,21 @@ function buildVolumetricP() {
 }
 
 const GEOM = buildRhombicuboctahedron();
-const LETTER_SLICES = buildVolumetricP();
+const VOLUMETRIC_LETTERS = Object.fromEntries(
+    Object.keys(LETTER_SHAPES).map((ch) => [ch, buildVolumetricLetter(ch)])
+);
 
 function rotatePoint([x, y, z], ax, ay, az) {
-    // Rotate X
     const cy = Math.cos(ax);
     const sy = Math.sin(ax);
     const y1 = y * cy - z * sy;
     const z1 = y * sy + z * cy;
 
-    // Rotate Y
     const cx = Math.cos(ay);
     const sx = Math.sin(ay);
     const x2 = x * cx + z1 * sx;
     const z2 = -x * sx + z1 * cx;
 
-    // Rotate Z
     const cz = Math.cos(az);
     const sz = Math.sin(az);
     const x3 = x2 * cz - y1 * sz;
@@ -161,7 +174,7 @@ function projectPoint([x, y, z], cx, cy, scale, camDist) {
     return [cx + x * scale * factor, cy + y * scale * factor, z];
 }
 
-export default function Rhombicuboctahedron3D({ size = 220 }) {
+export default function Rhombicuboctahedron3D({ size = 230, stepMs = 525 }) {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -178,11 +191,20 @@ export default function Rhombicuboctahedron3D({ size = 220 }) {
         let angleY = 0.4;
         let angleX = 0.35;
         let angleZ = 0.08;
+        const startTime = performance.now();
 
-        const render = () => {
-            angleY += 0.028;
+        const render = (now) => {
+            angleY += 0.024;
             angleX = 0.35 + Math.sin(angleY * 0.7) * 0.22;
             angleZ = Math.cos(angleY * 0.5) * 0.12;
+
+            const elapsed = now - startTime;
+            const letterIndex = Math.min(
+                NICK_LETTERS.length - 1,
+                Math.floor(elapsed / stepMs)
+            );
+            const activeChar = NICK_LETTERS[letterIndex];
+            const activeSlices = VOLUMETRIC_LETTERS[activeChar] || VOLUMETRIC_LETTERS.P;
 
             ctx.save();
             ctx.scale(dpr, dpr);
@@ -236,9 +258,9 @@ export default function Rhombicuboctahedron3D({ size = 220 }) {
                 }
             }
 
-            // Volumetric 3D "P" inside the center
-            const pScale = scale * 1.15;
-            const rotatedSlices = LETTER_SLICES.map((slice) => {
+            // Volumetric 3D letter inside the center
+            const pScale = scale * 1.12;
+            const rotatedSlices = activeSlices.map((slice) => {
                 const projPolys = slice.polys.map((poly) =>
                     poly.map((pt) => {
                         const r = rotatePoint(pt, angleX, angleY, angleZ);
@@ -281,7 +303,7 @@ export default function Rhombicuboctahedron3D({ size = 220 }) {
 
         rafId = requestAnimationFrame(render);
         return () => cancelAnimationFrame(rafId);
-    }, [size]);
+    }, [size, stepMs]);
 
     return (
         <canvas

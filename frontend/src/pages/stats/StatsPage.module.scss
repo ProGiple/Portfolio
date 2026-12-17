@@ -10,7 +10,7 @@
 
 .metrics_grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 14px;
   width: 100%;
 }
@@ -58,6 +58,11 @@
 
   width: 100%;
   box-sizing: border-box;
+  overflow: hidden;
+
+  @media (max-width: 600px) {
+    padding: 14px 12px;
+  }
 
   h3 {
     margin-top: 0;
@@ -79,6 +84,10 @@
 
   justify-content: center;
   align-items: center;
+
+  @media (max-width: 960px) {
+    align-items: flex-start;
+  }
 
   & > div {
     min-width: 800px;
@@ -104,6 +113,10 @@
   gap: 18px;
   width: 100%;
   box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    padding: 14px 12px;
+  }
 
   .analytics_header {
     display: flex;
@@ -142,8 +155,9 @@
 
 .analytics_split {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 16px;
+  width: 100%;
   text-align: left;
 }
 
@@ -155,6 +169,13 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    padding: 14px 12px;
+  }
 
   > h4 {
     margin: 0;
@@ -226,13 +247,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 10px 12px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   text-decoration: none;
   color: inherit;
+  min-width: 0;
+  box-sizing: border-box;
   transition: 0.2s ease;
 
   &:hover {
@@ -247,6 +271,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  flex: 1 1 180px;
 }
 
 .repo_name {
@@ -256,6 +281,7 @@
   font-size: 14px;
   font-weight: 600;
   color: white;
+  overflow-wrap: anywhere;
 }
 
 .repo_meta {
