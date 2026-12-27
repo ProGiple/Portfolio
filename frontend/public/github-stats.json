@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T09:32:40.417Z",
+  "updatedAt": "2026-12-27T09:55:49.017Z",
   "user": {
     "login": "ProGiple",
     "public_repos": 40,
@@ -8,8 +8,8 @@
   "repos": [
     {
       "id": 1509982212,
-      "name": "kinet-vscode",
-      "html_url": "https://github.com/ProGiple/kinet-vscode",
+      "name": "feyrn-vscode",
+      "html_url": "https://github.com/ProGiple/feyrn-vscode",
       "language": "JavaScript",
       "fork": false,
       "stargazers_count": 0,
@@ -18,8 +18,8 @@
     },
     {
       "id": 1507329843,
-      "name": "Kinet",
-      "html_url": "https://github.com/ProGiple/Kinet",
+      "name": "Feyrn",
+      "html_url": "https://github.com/ProGiple/Feyrn",
       "language": "C++",
       "fork": false,
       "stargazers_count": 0,
@@ -34,7 +34,7 @@
       "fork": false,
       "stargazers_count": 0,
       "forks_count": 0,
-      "pushed_at": "2026-12-25T09:59:26Z"
+      "pushed_at": "2026-12-26T09:32:41Z"
     },
     {
       "id": 987969188,
